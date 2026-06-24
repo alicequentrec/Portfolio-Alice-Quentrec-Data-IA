@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alice Quentrec — Data & IA</title>
+<meta name="description" content="Portfolio d'Alice Quentrec, Data Analyst IT chez BPCE Solutions Informatiques, ingénieur ESILV majeure Data & IA.">
+<meta property="og:title" content="Alice Quentrec — Data & IA Portfolio">
+<meta property="og:description" content="Data Analyst IT · ESILV · Majeure Data & IA · Paris">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#8b7355">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #8b7355;
+  --gold-light: #c4a882;
+  --gold-bg: #f7f2eb;
+  --dark: #0f0f0f;
+  --body-bg: #fafaf8;
+  --text: #1a1a1a;
+  --text-soft: #555;
+  --text-muted: #999;
+  --border: #e8e6e1;
+  --card-bg: #fff;
+  --font-body: 'DM Sans', -apple-system, sans-serif;
+  --font-display: 'Playfair Display', Georgia, serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); background: var(--body-bg); color: var(--text); font-weight: 300; font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+
+/* ── CURSOR GLOW ── */
+.cursor-glow {
+  position: fixed; width: 600px; height: 600px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(139,115,85,0.06) 0%, transparent 70%);
+  pointer-events: none; z-index: 0; transform: translate(-50%,-50%);
+  transition: left 0.3s ease, top 0.3s ease;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.2rem 5vw;
+  background: rgba(250,250,248,0.85); backdrop-filter: blur(20px) saturate(1.8);
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+  transition: padding 0.3s, box-shadow 0.3s;
+}
+nav.scrolled { padding: 0.8rem 5vw; box-shadow: 0 1px 30px rgba(0,0,0,0.06); }
+.nav-name { font-family: var(--font-display); font-size: 1rem; font-weight: 500; letter-spacing: -0.01em; }
+nav ul { list-style: none; display: flex; gap: 2rem; }
+nav a { text-decoration: none; font-size: 0.72rem; font-weight: 500; color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.25s; position: relative; }
+nav a:hover, nav a.active { color: var(--text); }
+nav a.active::after { content:''; position: absolute; bottom: -4px; left: 0; right: 0; height: 1.5px; background: var(--gold); border-radius: 1px; }
+
+/* ── HERO ── */
+#hero { min-height: 100vh; display: flex; align-items: center; padding: 8rem 5vw 5rem; max-width: 1100px; margin: 0 auto; position: relative; }
+.hero-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; width: 100%; }
+.hero-eyebrow { font-size: 0.72rem; color: var(--gold); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem; font-weight: 500; }
+.hero-eyebrow::before { content: ''; width: 28px; height: 1.5px; background: var(--gold); display: inline-block; }
+h1.hero-title { font-family: var(--font-display); font-size: clamp(3rem, 6vw, 5.5rem); font-weight: 400; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 1.8rem; }
+h1.hero-title em { font-style: italic; background: linear-gradient(135deg, var(--gold), var(--gold-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.hero-desc { font-size: 0.92rem; color: var(--text-soft); line-height: 1.9; max-width: 400px; margin-bottom: 2.5rem; }
+.hero-ctas { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+.btn-dark { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--dark); color: #fafaf8; padding: 0.85rem 2rem; font-size: 0.78rem; letter-spacing: 0.05em; text-decoration: none; transition: all 0.3s; border-radius: 4px; font-family: var(--font-body); font-weight: 500; }
+.btn-dark:hover { background: #2a2a2a; transform: translateY(-1px); box-shadow: 0 4px 20px rgba(0,0,0,0.15); }
+.btn-ghost { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--text-muted); font-size: 0.78rem; letter-spacing: 0.05em; text-decoration: none; border-bottom: 1px solid #ddd; padding-bottom: 2px; transition: all 0.25s; font-weight: 500; }
+.btn-ghost:hover { color: var(--text); border-color: var(--text); }
+.hero-right { display: flex; flex-direction: column; }
+.info-row { display: flex; justify-content: space-between; align-items: baseline; padding: 1rem 0; border-bottom: 1px solid var(--border); transition: padding-left 0.2s; }
+.info-row:hover { padding-left: 0.5rem; }
+.info-row:first-child { border-top: 1px solid var(--border); }
+.info-label { font-size: 0.68rem; font-weight: 500; color: #bbb; letter-spacing: 0.1em; text-transform: uppercase; }
+.info-value { font-size: 0.85rem; color: #444; text-align: right; font-weight: 400; }
+
+/* ── STATS BANNER ── */
+.stats-banner {
+  max-width: 1100px; margin: 0 auto; padding: 0 5vw;
+}
+.stats-inner {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;
+  padding: 3rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+}
+.stat-item { text-align: center; }
+.stat-number {
+  font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 400; color: var(--text);
+  line-height: 1; margin-bottom: 0.5rem;
+}
+.stat-number span { color: var(--gold); }
+.stat-label { font-size: 0.7rem; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; }
+
+/* ── SECTIONS ── */
+.section-wrap { max-width: 1100px; margin: 0 auto; padding: 7rem 5vw; border-top: 1px solid var(--border); }
+.section-header { display: grid; grid-template-columns: 180px 1fr; gap: 4rem; margin-bottom: 4rem; }
+.section-num { font-size: 0.68rem; font-weight: 500; color: #ccc; letter-spacing: 0.1em; text-transform: uppercase; padding-top: 0.5rem; }
+h2.s-title { font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 400; letter-spacing: -0.02em; color: var(--text); line-height: 1.15; }
+h2.s-title em { font-style: italic; background: linear-gradient(135deg, var(--gold), var(--gold-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+/* ── ABOUT ── */
+.about-grid { display: grid; grid-template-columns: 180px 1fr; gap: 4rem; }
+.about-text { font-size: 0.92rem; color: var(--text-soft); line-height: 1.9; }
+.about-text p + p { margin-top: 1.1rem; }
+.about-text strong { color: var(--text); font-weight: 500; }
+.skills-section { margin-top: 4rem; display: grid; grid-template-columns: 180px 1fr; gap: 4rem; }
+.skill-group + .skill-group { margin-top: 1.8rem; }
+.skill-group-name { font-size: 0.68rem; font-weight: 600; color: var(--text); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.7rem; }
+.skill-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.pill { font-size: 0.76rem; color: var(--text-soft); background: #f0efea; padding: 0.35rem 0.9rem; border-radius: 100px; transition: all 0.2s; cursor: default; font-weight: 400; border: 1px solid transparent; }
+.pill:hover { background: var(--dark); color: #fafaf8; border-color: var(--dark); transform: translateY(-1px); }
+
+/* ── CERTIFICATIONS ── */
+.cert-grid { display: grid; grid-template-columns: 180px 1fr; gap: 4rem; }
+.cert-list { display: flex; flex-direction: column; gap: 1rem; }
+.cert-item { display: flex; align-items: center; gap: 1.5rem; padding: 1.3rem 1.6rem; background: var(--card-bg); border: 1px solid var(--border); transition: all 0.25s; border-radius: 6px; }
+.cert-item:hover { border-color: var(--gold-light); box-shadow: 0 4px 20px rgba(139,115,85,0.08); transform: translateY(-2px); }
+.cert-logo { width: 44px; height: 44px; background: var(--dark); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.05em; text-align: center; flex-shrink: 0; line-height: 1.2; border-radius: 8px; }
+.cert-body h4 { font-family: var(--font-display); font-size: 0.95rem; font-weight: 500; margin-bottom: 0.15rem; }
+.cert-body p { font-size: 0.78rem; color: var(--text-muted); }
+.cert-badge { margin-left: auto; font-size: 0.68rem; color: var(--gold); background: var(--gold-bg); padding: 0.25rem 0.7rem; border-radius: 100px; white-space: nowrap; flex-shrink: 0; font-weight: 500; }
+
+/* ── EXPERIENCE ── */
+.exp-list { display: flex; flex-direction: column; }
+.exp-item { display: grid; grid-template-columns: 180px 1fr; gap: 4rem; padding: 2.5rem 0; border-bottom: 1px solid var(--border); }
+.exp-item:first-child { border-top: 1px solid var(--border); }
+.exp-period { font-size: 0.72rem; color: #bbb; display: block; margin-bottom: 0.3rem; }
+.exp-type { font-size: 0.68rem; font-weight: 600; color: var(--gold); text-transform: uppercase; letter-spacing: 0.08em; }
+.exp-company { font-family: var(--font-display); font-size: 1.2rem; font-weight: 500; margin-bottom: 0.15rem; }
+.exp-role { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.9rem; }
+.exp-desc { font-size: 0.88rem; color: var(--text-soft); line-height: 1.8; margin-bottom: 0.5rem; }
+.exp-missions { margin: 0.8rem 0 1rem 0; padding-left: 1.2rem; }
+.exp-missions li { font-size: 0.85rem; color: var(--text-soft); line-height: 1.7; margin-bottom: 0.3rem; }
+.exp-missions li::marker { color: var(--gold); }
+.exp-stack { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.75rem; }
+.stag { font-size: 0.7rem; color: var(--text-muted); background: #f5f5f2; padding: 0.22rem 0.65rem; border-radius: 100px; }
+
+/* ── FORMATION ── */
+.edu-list { display: flex; flex-direction: column; }
+.edu-item { display: grid; grid-template-columns: 180px 1fr; gap: 4rem; padding: 2.5rem 0; border-bottom: 1px solid var(--border); }
+.edu-item:first-child { border-top: 1px solid var(--border); }
+.edu-years { font-size: 0.72rem; color: #bbb; padding-top: 0.2rem; }
+.edu-school { font-family: var(--font-display); font-size: 1.15rem; font-weight: 500; margin-bottom: 0.15rem; }
+.edu-degree { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.7rem; }
+.edu-detail { font-size: 0.85rem; color: #666; line-height: 1.75; }
+.edu-badge { display: inline-block; margin-top: 0.6rem; font-size: 0.7rem; color: var(--gold); background: var(--gold-bg); padding: 0.25rem 0.7rem; border-radius: 100px; font-weight: 500; }
+.edu-courses { margin-top: 0.6rem; }
+.edu-courses strong { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: #aaa; display: block; margin-bottom: 0.4rem; font-weight: 500; }
+.edu-courses ul { padding-left: 1.1rem; }
+.edu-courses li { font-size: 0.82rem; color: #777; line-height: 1.6; }
+.edu-courses li::marker { color: var(--gold-light); }
+
+/* ── PROJETS ── */
+.projects-filter { display: flex; gap: 0.5rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
+.filter-btn { font-size: 0.72rem; color: var(--text-muted); background: #f0efea; border: none; padding: 0.4rem 1rem; border-radius: 100px; cursor: pointer; transition: all 0.2s; font-family: var(--font-body); letter-spacing: 0.04em; font-weight: 500; }
+.filter-btn:hover { background: #e5e3de; color: var(--text); }
+.filter-btn.active { background: var(--dark); color: #fff; }
+
+.projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+.proj-card { background: var(--card-bg); border: 1px solid var(--border); text-decoration: none; color: inherit; display: flex; flex-direction: column; transition: all 0.35s cubic-bezier(0.16,1,0.3,1); overflow: hidden; border-radius: 8px; position: relative; }
+.proj-card:hover { border-color: #c8bfb0; box-shadow: 0 12px 40px rgba(0,0,0,0.08); transform: translateY(-4px); }
+.proj-card.hidden { display: none; }
+
+.proj-banner { height: 160px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; flex-shrink: 0; }
+.proj-banner-icon { font-size: 2.8rem; position: relative; z-index: 1; filter: drop-shadow(0 2px 8px rgba(0,0,0,0.2)); }
+.proj-banner-pattern { position: absolute; inset: 0; opacity: 0.1; background-image: radial-gradient(circle, #fff 1px, transparent 1px); background-size: 18px 18px; }
+
+.proj-body { padding: 1.5rem; display: flex; flex-direction: column; gap: 0.65rem; flex: 1; }
+.proj-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+.proj-name { font-family: var(--font-display); font-size: 1.05rem; font-weight: 500; line-height: 1.2; }
+.proj-arrow { color: #ccc; transition: all 0.25s; font-size: 1rem; flex-shrink: 0; margin-left: 0.5rem; }
+.proj-card:hover .proj-arrow { color: var(--gold); transform: translate(3px, -3px); }
+
+/* ── FEATURED PROJECTS ── */
+.proj-card.featured { border: 1px solid var(--gold-light); position: relative; background: linear-gradient(135deg, #fffdf9, #fff); }
+.proj-card.featured::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+  z-index: 2; border-radius: 8px 8px 0 0;
+}
+.proj-card.featured:hover { box-shadow: 0 12px 48px rgba(139,115,85,0.15); }
+.proj-featured-badge {
+  font-size: 0.6rem; font-weight: 600; color: var(--gold);
+  background: var(--gold-bg); padding: 0.2rem 0.6rem;
+  border-radius: 100px; white-space: nowrap; letter-spacing: 0.06em;
+  flex-shrink: 0; text-transform: uppercase;
+}
+
+.proj-desc { font-size: 0.82rem; color: #666; line-height: 1.75; flex: 1; }
+.proj-stack { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.proj-stag { font-size: 0.67rem; color: var(--text-muted); background: #f5f5f2; padding: 0.22rem 0.6rem; border-radius: 100px; }
+.proj-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 0.7rem; border-top: 1px solid #f2f2f0; margin-top: auto; }
+.proj-lang { font-size: 0.69rem; color: #aaa; display: flex; align-items: center; gap: 0.4rem; }
+.lang-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+
+/* ── CV ── */
+.cv-block { display: flex; align-items: center; justify-content: space-between; padding: 2.5rem; border: 1px solid var(--border); background: var(--card-bg); max-width: 640px; gap: 2rem; border-radius: 8px; }
+.cv-left h3 { font-family: var(--font-display); font-size: 1.15rem; font-weight: 400; margin-bottom: 0.35rem; }
+.cv-left p { font-size: 0.8rem; color: var(--text-muted); }
+
+/* ── EXTRAS ── */
+.extras-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+.extras-col h3 { font-size: 0.68rem; font-weight: 600; color: #bbb; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1.5rem; }
+.lang-list { display: flex; flex-direction: column; }
+.lang-item { display: flex; align-items: center; gap: 1rem; padding: 0.85rem 0; border-bottom: 1px solid #f0f0f0; }
+.lang-item:last-child { border-bottom: none; }
+.lang-name { font-family: var(--font-display); font-size: 0.92rem; width: 90px; }
+.lang-level { font-size: 0.7rem; color: #bbb; width: 28px; text-align: right; font-weight: 500; }
+.lang-bar-wrap { flex: 1; height: 2px; background: #ebebeb; border-radius: 1px; overflow: hidden; }
+.lang-bar { height: 2px; background: linear-gradient(90deg, var(--gold), var(--gold-light)); border-radius: 1px; transition: width 1.5s cubic-bezier(0.16,1,0.3,1); }
+.interest-list { display: flex; flex-direction: column; gap: 0; }
+.interest-item { font-size: 0.85rem; color: var(--text-soft); padding: 0.7rem 0; border-bottom: 1px solid #f0f0f0; line-height: 1.6; }
+.interest-item:last-child { border-bottom: none; }
+.interest-item strong { color: var(--text); font-weight: 500; display: block; margin-bottom: 0.1rem; font-size: 0.82rem; }
+
+/* ── CONTACT CTA ── */
+.contact-cta {
+  max-width: 1100px; margin: 0 auto; padding: 6rem 5vw;
+  text-align: center; border-top: 1px solid var(--border);
+}
+.contact-cta h2 {
+  font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 400; margin-bottom: 1rem;
+}
+.contact-cta h2 em { font-style: italic; background: linear-gradient(135deg, var(--gold), var(--gold-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.contact-cta p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 2rem; max-width: 450px; margin-left: auto; margin-right: auto; line-height: 1.8; }
+.contact-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.contact-pill {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.7rem 1.4rem; border: 1px solid var(--border);
+  border-radius: 100px; text-decoration: none; color: var(--text-soft);
+  font-size: 0.8rem; font-weight: 500; transition: all 0.25s;
+  background: var(--card-bg);
+}
+.contact-pill:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); box-shadow: 0 4px 15px rgba(139,115,85,0.1); }
+.contact-pill svg { width: 16px; height: 16px; }
+
+footer { border-top: 1px solid var(--border); padding: 2.5rem 5vw; display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; color: #ccc; max-width: 1100px; margin: 0 auto; }
+footer a { color: #ccc; text-decoration: none; transition: color 0.2s; }
+footer a:hover { color: var(--gold); }
+
+/* ── ANIMATIONS ── */
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1); }
+.reveal.shown { opacity: 1; transform: none; }
+
+/* Hero entrance animation */
+@keyframes heroFadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+.hero-left > * { animation: heroFadeUp 0.8s cubic-bezier(0.16,1,0.3,1) both; }
+.hero-left > *:nth-child(1) { animation-delay: 0.1s; }
+.hero-left > *:nth-child(2) { animation-delay: 0.2s; }
+.hero-left > *:nth-child(3) { animation-delay: 0.35s; }
+.hero-left > *:nth-child(4) { animation-delay: 0.5s; }
+.hero-right { animation: heroFadeUp 0.8s cubic-bezier(0.16,1,0.3,1) 0.4s both; }
+
+/* Stagger project cards */
+.proj-card { opacity: 0; transform: translateY(20px); }
+.reveal.shown .proj-card { animation: heroFadeUp 0.6s cubic-bezier(0.16,1,0.3,1) both; }
+.reveal.shown .proj-card:nth-child(1) { animation-delay: 0.05s; }
+.reveal.shown .proj-card:nth-child(2) { animation-delay: 0.1s; }
+.reveal.shown .proj-card:nth-child(3) { animation-delay: 0.15s; }
+.reveal.shown .proj-card:nth-child(4) { animation-delay: 0.2s; }
+.reveal.shown .proj-card:nth-child(5) { animation-delay: 0.25s; }
+.reveal.shown .proj-card:nth-child(6) { animation-delay: 0.3s; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  #hero { padding: 7rem 4vw 4rem; }
+  .hero-inner { gap: 3rem; }
+  .section-wrap { padding: 5rem 4vw; }
+  .stats-inner { gap: 1rem; }
+}
+
+@media (max-width: 860px) {
+  nav { padding: 1rem 4vw; }
+  nav ul { gap: 1.2rem; }
+  nav a { font-size: 0.68rem; letter-spacing: 0.04em; }
+  #hero { min-height: auto; padding: 6.5rem 4vw 3.5rem; }
+  .hero-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+  h1.hero-title { font-size: 3.2rem; }
+  .hero-desc { max-width: 100%; }
+  .section-wrap { padding: 4rem 4vw; }
+  .section-header { grid-template-columns: 1fr; gap: 0.75rem; margin-bottom: 2.5rem; }
+  .section-num { display: none; }
+  .about-grid, .skills-section, .cert-grid, .extras-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .exp-item, .edu-item { grid-template-columns: 1fr; gap: 0.4rem; padding: 2rem 0; }
+  .exp-period, .edu-years { font-size: 0.72rem; }
+  .projects-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .proj-banner { height: 130px; }
+  .stats-inner { grid-template-columns: repeat(2, 1fr); }
+  .cursor-glow { display: none; }
+}
+
+@media (max-width: 600px) {
+  nav ul { display: none; }
+  .hamburger { display: flex; }
+  nav { justify-content: space-between; }
+  h1.hero-title { font-size: 2.6rem; }
+  .hero-inner { gap: 2rem; }
+  .projects-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .cv-block { flex-direction: column; gap: 1.25rem; align-items: flex-start; }
+  .info-row { flex-direction: column; gap: 0.2rem; }
+  .info-value { text-align: left; }
+  .cert-item { flex-wrap: wrap; gap: 1rem; }
+  .cert-badge { margin-left: 0; }
+  section { padding: 3.5rem 5vw; }
+  .stats-inner { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  .stat-number { font-size: 2rem; }
+  .contact-links { flex-direction: column; align-items: center; }
+}
+
+/* ── VISUAL POLISH ── */
+::selection { background: var(--gold); color: #fff; }
+
+#progress-bar {
+  position: fixed; top: 0; left: 0; height: 2px; z-index: 200;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  width: 0%; transition: width 0.1s linear;
+}
+
+.hamburger {
+  display: none; flex-direction: column; gap: 5px; cursor: pointer;
+  padding: 4px; background: none; border: none;
+}
+.hamburger span { width: 22px; height: 1.5px; background: var(--text); display: block; transition: all 0.25s; }
+
+.mobile-nav {
+  display: none; position: fixed; inset: 0; background: rgba(250,250,248,0.97);
+  backdrop-filter: blur(20px); z-index: 99; flex-direction: column;
+  align-items: center; justify-content: center; gap: 2.5rem;
+}
+.mobile-nav.open { display: flex; }
+.mobile-nav a { font-size: 1.4rem; font-family: var(--font-display); color: var(--text); text-decoration: none; letter-spacing: 0.02em; }
+.mobile-nav a:hover { color: var(--gold); }
+.mobile-nav-close { position: absolute; top: 1.5rem; right: 1.5rem; font-size: 1.5rem; cursor: pointer; background: none; border: none; color: var(--text-muted); }
+
+.exp-item, .edu-item { transition: all 0.25s; border-radius: 6px; margin: 0 -1rem; padding-left: 1rem; padding-right: 1rem; }
+.exp-item:hover, .edu-item:hover { background: rgba(139,115,85,0.02); }
+
+/* NO dark overlay on project cards - let the design breathe */
+.proj-card::after { display: none; }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--gold-light); border-radius: 2px; }
+
+a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+
+.hero-left::before {
+  content: '';
+  display: block;
+  width: 1.5px;
+  height: 60px;
+  background: linear-gradient(to bottom, transparent, var(--gold));
+  margin-bottom: 1.5rem;
+}
+
+.lang-switch {
+  font-size: 0.7rem; font-weight: 600; color: var(--text-muted);
+  text-decoration: none; letter-spacing: 0.12em;
+  border: 1px solid #ddd; padding: 0.3rem 0.7rem;
+  border-radius: 100px; transition: all 0.25s;
+  font-family: var(--font-body);
+}
+.lang-switch:hover { color: var(--gold); border-color: var(--gold); }
+
+.memoire-card {
+  margin-top: 1.25rem; padding: 1.5rem;
+  background: #fdf9f4; border: 1px solid #e8ddd0;
+  border-left: 3px solid var(--gold); border-radius: 0 8px 8px 0;
+  transition: all 0.25s;
+}
+.memoire-card:hover { box-shadow: 0 4px 20px rgba(139,115,85,0.1); transform: translateY(-2px); }
+.memoire-header { display: flex; align-items: flex-start; gap: 0.9rem; margin-bottom: 1rem; }
+.memoire-icon {
+  width: 40px; height: 40px; flex-shrink: 0;
+  background: #fff; border: 1px solid #e8ddd0; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center; color: var(--gold);
+}
+.memoire-label { font-size: 0.65rem; font-weight: 600; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.3rem; }
+.memoire-title { font-family: var(--font-display); font-size: 1rem; font-weight: 500; color: var(--text); }
+.memoire-question { font-size: 0.82rem; color: var(--text-soft); line-height: 1.7; font-style: italic; margin-bottom: 1rem; padding-left: 0.75rem; border-left: 1.5px solid #e8ddd0; }
+.memoire-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.1rem; }
+.memoire-tag { font-size: 0.68rem; color: var(--gold); background: var(--gold-bg); padding: 0.2rem 0.65rem; border-radius: 100px; font-weight: 500; }
+.memoire-dl { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--dark); color: #fafaf8; padding: 0.65rem 1.25rem; font-size: 0.75rem; letter-spacing: 0.04em; text-decoration: none; border-radius: 4px; transition: all 0.25s; font-weight: 500; }
+.memoire-dl:hover { background: #2a2a2a; transform: translateY(-1px); }
+
+/* ── PRELOADER ── */
+.preloader {
+  position: fixed; inset: 0; z-index: 9999;
+  background: var(--body-bg);
+  display: flex; align-items: center; justify-content: center;
+  transition: opacity 0.5s, visibility 0.5s;
+}
+.preloader.hidden { opacity: 0; visibility: hidden; }
+.preloader-logo {
+  font-family: var(--font-display); font-size: 1.5rem; font-weight: 500;
+  color: var(--text);
+  position: relative;
+}
+.preloader-logo::after {
+  content: ''; display: block;
+  width: 0; height: 2px; background: var(--gold);
+  margin-top: 0.5rem;
+  animation: preloaderBar 1s cubic-bezier(0.16,1,0.3,1) forwards;
+}
+@keyframes preloaderBar { to { width: 100%; } }
+
+/* ── AVAILABILITY BADGE ── */
+.availability-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-size: 0.72rem; font-weight: 500; color: #16a34a;
+  background: #f0fdf4; border: 1px solid #bbf7d0;
+  padding: 0.35rem 0.9rem; border-radius: 100px;
+  margin-bottom: 1.5rem;
+}
+.availability-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #22c55e;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0.4); }
+  50% { box-shadow: 0 0 0 6px rgba(34,197,94,0); }
+}
+
+/* ── QUOTE / PHILOSOPHY ── */
+.quote-section {
+  max-width: 1100px; margin: 0 auto; padding: 5rem 5vw;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+.quote-text {
+  font-family: var(--font-display); font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+  font-style: italic; color: var(--text-soft);
+  max-width: 700px; margin: 0 auto 1rem;
+  line-height: 1.7; font-weight: 400;
+}
+.quote-attr {
+  font-size: 0.75rem; color: var(--gold);
+  letter-spacing: 0.1em; text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* ── BACK TO TOP ── */
+.back-to-top {
+  position: fixed; bottom: 2rem; right: 2rem;
+  width: 42px; height: 42px; border-radius: 50%;
+  background: var(--dark); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  text-decoration: none; font-size: 1.1rem;
+  opacity: 0; visibility: hidden;
+  transition: all 0.3s; z-index: 90;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+  border: none; cursor: pointer;
+}
+.back-to-top.visible { opacity: 1; visibility: visible; }
+.back-to-top:hover { background: var(--gold); transform: translateY(-2px); }
+
+/* ── PROJECT COUNTER ── */
+.proj-counter {
+  font-size: 0.78rem; color: var(--text-muted);
+  margin-bottom: 1.5rem; font-weight: 400;
+}
+.proj-counter strong { color: var(--text); font-weight: 600; }
+
+/* ── DARK MODE ── */
+.dark-toggle {
+  width: 32px; height: 32px; border-radius: 50%;
+  border: 1px solid var(--border); background: var(--card-bg);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 0.85rem;
+  transition: all 0.25s; margin-right: 0.5rem;
+}
+.dark-toggle:hover { border-color: var(--gold); }
+
+body.dark {
+  --body-bg: #0f0f0f;
+  --text: #e8e6e1;
+  --text-soft: #a8a5a0;
+  --text-muted: #6b6966;
+  --border: #2a2826;
+  --card-bg: #1a1918;
+  --dark: #e8e6e1;
+  --gold-bg: #1f1a14;
+}
+body.dark { background: var(--body-bg); color: var(--text); }
+body.dark nav { background: rgba(15,15,15,0.85); border-bottom-color: rgba(255,255,255,0.04); }
+body.dark .btn-dark { background: var(--dark); color: #0f0f0f; }
+body.dark .btn-dark:hover { background: #d0ccc6; }
+body.dark .pill { background: #252320; color: var(--text-soft); }
+body.dark .pill:hover { background: var(--gold); color: #fff; }
+body.dark .filter-btn { background: #252320; color: var(--text-soft); }
+body.dark .filter-btn.active { background: var(--gold); color: #fff; }
+body.dark .stag { background: #252320; color: var(--text-muted); }
+body.dark .proj-stag { background: #252320; color: var(--text-muted); }
+body.dark .cert-logo { background: var(--gold); }
+body.dark .proj-card { background: var(--card-bg); border-color: var(--border); }
+body.dark .proj-card.featured { background: linear-gradient(135deg, #1a1710, var(--card-bg)); border-color: #3d3528; }
+body.dark .proj-card.featured::before { background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold)); }
+body.dark .cert-item { background: var(--card-bg); border-color: var(--border); }
+body.dark .cv-block { background: var(--card-bg); border-color: var(--border); }
+body.dark .info-row { border-color: var(--border); }
+body.dark .proj-footer { border-color: var(--border); }
+body.dark .preloader { background: #0f0f0f; }
+body.dark .availability-badge { background: #0a1f0a; border-color: #14532d; }
+body.dark .mobile-nav { background: rgba(15,15,15,0.97); }
+body.dark .lang-switch { border-color: var(--border); color: var(--text-muted); }
+body.dark .memoire-card { background: #1a1710; border-color: #2a2418; }
+body.dark .dark-toggle { background: var(--card-bg); border-color: var(--border); }
+body.dark .contact-pill { background: var(--card-bg); border-color: var(--border); color: var(--text-soft); }
+body.dark .contact-pill:hover { border-color: var(--gold); color: var(--gold); }
+body.dark .back-to-top { background: var(--gold); }
+body.dark .stat-number { color: var(--text); }
+body.dark ::selection { background: var(--gold); color: #0f0f0f; }
+
+/* ── SECTION DECORATIVE LINE ── */
+.section-deco {
+  display: flex; align-items: center; gap: 1rem;
+  margin-bottom: 3rem;
+}
+.section-deco-line { flex: 1; height: 1px; background: var(--border); }
+.section-deco-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+</style>
+</head>
+<body>
+<!-- PRELOADER -->
+<div class="preloader" id="preloader">
+  <div class="preloader-logo">Alice Quentrec</div>
+</div>
+
+<div id="progress-bar"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- Menu mobile overlay -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" onclick="closeMobileNav()">✕</button>
+  <a href="#about" onclick="closeMobileNav()">Profil</a>
+  <a href="#experience" onclick="closeMobileNav()">Expérience</a>
+  <a href="#education" onclick="closeMobileNav()">Formation</a>
+  <a href="#extras" onclick="closeMobileNav()">Engagements</a>
+  <a href="#projects" onclick="closeMobileNav()">Projets</a>
+  <a href="#cv" onclick="closeMobileNav()">CV</a>
+</div>
+
+<nav>
+  <div class="nav-name">Alice Quentrec</div>
+  <ul>
+    <li><a href="#about">Profil</a></li>
+    <li><a href="#experience">Expérience</a></li>
+    <li><a href="#education">Formation</a></li>
+    <li><a href="#extras">Engagements</a></li>
+    <li><a href="#projects">Projets</a></li>
+    <li><a href="#cv">CV</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:0.3rem;">
+    <button class="dark-toggle" id="darkToggle" aria-label="Mode sombre" title="Mode sombre / clair">☽</button>
+    <a href="index-en.html" class="lang-switch" title="English version">EN</a>
+  </div>
+  <button class="hamburger" onclick="openMobileNav()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<div style="max-width:1100px;margin:0 auto;">
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Data & Intelligence Artificielle</div>
+      <h1 class="hero-title">Alice<br><em>Quentrec</em></h1>
+      <p class="hero-desc">Étudiant ingénieur à l'<strong>ESILV</strong>, spécialisé en Data & Intelligence Artificielle, je développe des solutions alliant expertise technique, analyse de données et compréhension des enjeux métiers grâce à mon alternance chez <strong>BPCE Solutions Informatiques</strong>.</p>
+    </div>
+    </div>
+    <div class="hero-right">
+      <div class="info-row"><span class="info-label">Poste actuel</span><span class="info-value">Data Analyst IT — BPCE SI</span></div>
+      <div class="info-row"><span class="info-label">Formation</span><span class="info-value">ESILV · 1ère année cycle ingénieur</span></div>
+      <div class="info-row"><span class="info-label">Majeure</span><span class="info-value">Data & IA · Promotion 2028</span></div>
+      <div class="info-row"><span class="info-label">Localisation</span><span class="info-value">Paris, France</span></div>
+      <div class="info-row"><span class="info-label">Email</span><span class="info-value"><a href="mailto:alice.quentrec@free.fr" style="color:#8b7355;text-decoration:none;">alice.quentrec@free.fr</a></span></div>
+      <div class="info-row"><span class="info-label">LinkedIn</span><span class="info-value"><a href="https://linkedin.com/in/alice-quentrec" target="_blank" style="color:#8b7355;text-decoration:none;">alice-quentrec ↗</a></span></div>
+      <div class="info-row"><span class="info-label">GitHub</span><span class="info-value"><a href="https://github.com/alicequentrec" target="_blank" style="color:#8b7355;text-decoration:none;">alicequentrec ↗</a></span></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="section-wrap reveal" id="about">
+  <div class="section-header">
+    <div class="section-num">01 — Profil</div>
+    <h2 class="s-title">À propos<br><em>de moi</em></h2>
+  </div>
+  <div class="about-grid">
+    <div></div>
+    <div class="about-text">
+      <p>Étudiante ingénieur à l'<strong>ESILV</strong> (majeure Data & IA, Promotion 2028), je construis mon parcours à l'intersection de la technique et du terrain. Ce qui me passionne, c'est de comprendre comment la donnée peut répondre à de vrais enjeux opérationnels — pas seulement la manipuler, mais lui donner du sens.</p>
+      <p>En alternance chez <strong>BPCE Solutions Informatiques</strong>, j'interviens en tant que Conceptrice développeuse décisionnelle au sein du service Finance & Refinancement. Je travaille sur des sujets concrets et à fort impact : décommissionnement de systèmes, analyse de données bancaires, migration d'outils BI dans le cadre du programme Orion.</p>
+      <p>Avant cela, une alternance d'un an chez <strong>Crédit Agricole Assurances</strong> m'a initiée à la production de tableaux de bord analytiques pour des équipes métier — une première immersion dans la data au sein d'un grand groupe financier.</p>
+      <p>Des échanges universitaires à <strong>Tallinn</strong> et <strong>Londres</strong> ont complété ce parcours en me donnant une ouverture internationale et une vraie capacité d'adaptation.</p>
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <div class="skills-section" id="skills">
+    <div class="section-num" style="padding-top:0.2rem;">Compétences</div>
+    <div>
+      <div class="skill-group">
+        <div class="skill-group-name">Data & IA</div>
+        <div class="skill-pills">
+          <span class="pill">Machine Learning</span><span class="pill">Jupyter Notebook</span><span class="pill">Power BI</span><span class="pill">DAX</span><span class="pill">Data Visualisation</span><span class="pill">Analyse statistique</span><span class="pill">Reporting</span><span class="pill">Business Intelligence</span><span class="pill">Data Lineage</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-name">Programmation</div>
+        <div class="skill-pills">
+          <span class="pill">Python</span><span class="pill">Django</span><span class="pill">Pandas</span><span class="pill">Matplotlib</span><span class="pill">SQL</span><span class="pill">Java</span><span class="pill">PHP</span><span class="pill">Kotlin</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-name">Développement web</div>
+        <div class="skill-pills">
+          <span class="pill">React.js</span><span class="pill">Vue.js</span><span class="pill">Symfony</span><span class="pill">Node.js</span><span class="pill">Spring MVC</span><span class="pill">JavaScript</span><span class="pill">HTML / CSS</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-name">Bases de données & Infra</div>
+        <div class="skill-pills">
+          <span class="pill">MySQL</span><span class="pill">PostgreSQL</span><span class="pill">MongoDB</span><span class="pill">Docker</span><span class="pill">ETL</span><span class="pill">Systèmes décisionnels</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-name">Outils bureautiques</div>
+        <div class="skill-pills">
+          <span class="pill">Microsoft 365</span><span class="pill">Power BI</span><span class="pill">Canva</span><span class="pill">Notion</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-name">Atouts</div>
+        <div class="skill-pills">
+          <span class="pill">Travail en équipe</span><span class="pill">Pragmatique & orientée résultat</span><span class="pill">Sens du relationnel</span><span class="pill">Bonne capacité d'adaptation</span><span class="pill">Autonome & organisée</span><span class="pill">Curieuse & ouverte d'esprit</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CERTIFICATIONS -->
+<div class="section-wrap reveal" id="certifications">
+  <div class="section-header">
+    <div class="section-num">02 — Certifications</div>
+    <h2 class="s-title">Formations<br><em>& certifications</em></h2>
+  </div>
+  <div class="cert-grid">
+    <div></div>
+    <div class="cert-list">
+      <div class="cert-item">
+        <div class="cert-logo" style="font-size:0.6rem;">PIX</div>
+        <div class="cert-body">
+          <h4>Certification Pix</h4>
+          <p>Certification nationale des compétences numériques.</p>
+        </div>
+        <span class="cert-badge">Mai 2022</span>
+      </div>
+      <div class="cert-item">
+        <div class="cert-logo" style="background:#1d3a8a; font-size:0.55rem; line-height:1.3;">HANDI<br>MGT</div>
+        <div class="cert-body">
+          <h4>Label Handimanagement</h4>
+          <p>Companieros — Sensibilisation au handicap, management inclusif et intégration des personnes en situation de handicap.</p>
+        </div>
+        <span class="cert-badge">Déc. 2024</span>
+      </div>
+      <div class="cert-item">
+        <div class="cert-logo" style="background:#1a1a2e; font-size:0.55rem; line-height:1.3; letter-spacing:0.04em;">LVMH</div>
+        <div class="cert-body">
+          <h4>Inside LVMH Certificate</h4>
+          <p>LVMH — Écosystème LVMH, fondamentaux du luxe. Spécialisation : <em>Operations & Supply Chain, Retail & Customer Experience</em>.</p>
+        </div>
+        <span class="cert-badge">Juin 2026</span>
+      </div>
+      <div class="cert-item">
+        <div class="cert-logo">BMC</div>
+        <div class="cert-body">
+          <h4>Bloomberg Market Concepts (BMC)</h4>
+          <p>Bloomberg — Fondamentaux des marchés financiers, économie, actions, obligations et devises.</p>
+        </div>
+        <span class="cert-badge">Obtenu</span>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<div class="section-wrap reveal" id="experience">
+  <div class="section-header">
+    <div class="section-num">03 — Expérience</div>
+    <h2 class="s-title">Parcours<br><em>professionnel</em></h2>
+  </div>
+  <div class="exp-list">
+
+    <div class="exp-item">
+      <div>
+        <span class="exp-period">sept. 2025 — août 2028</span>
+        <span class="exp-type">Alternance · 3 ans</span>
+      </div>
+      <div>
+        <div class="exp-company">BPCE Solutions Informatiques</div>
+        <div class="exp-role">Data Analyst IT – Finance & Refinancement MYSYS · Alternance | Paris</div>
+        <p class="exp-desc">Au sein de la plateforme Finance & Risques, je contribue à l'évolution du système d'information décisionnel dans le cadre du programme Orion, projet stratégique de convergence des systèmes d'information du Groupe BPCE. J'interviens sur des sujets d'analyse fonctionnelle et technique, de décommissionnement de traitements décisionnels, de migration de reportings et d'accompagnement des équipes métiers.</p>
+        <ul class="exp-missions">
+          <li>Participation au projet Orion (SCM) : analyse des impacts liés à l'intégration des Sociétés de Caution Mutuelle (SCM) et suivi des évolutions des flux de données financières.</li>
+          <li>Décommissionnement de traitements décisionnels : analyse des dépendances techniques, cartographie des flux de données (Data Lineage), étude des mappings ETL (Stambia), des jobs VTOM et des scripts associés afin de sécuriser la suppression de traitements obsolètes.</li>
+          <li>Analyse des usages du datamart DVME : recensement des besoins métiers, identification des correspondances avec le datamart DZEN et accompagnement de la migration vers les nouvelles sources de données.</li>
+          <li>Migration des reportings BI4 vers Power BI : analyse des usages, adaptation des tableaux de bord existants et développement de solutions de reporting répondant aux besoins des utilisateurs métiers.</li>
+          <li>Collaboration avec les équipes métiers et techniques : recueil des besoins, analyse d'impact, qualification des usages et accompagnement des projets de migration du système décisionnel.</li>
+        </ul>
+        <div class="exp-stack">
+          <span class="stag">DiCollab</span><span class="stag">Stambia</span><span class="stag">VTOM</span><span class="stag">Power BI</span><span class="stag">Excel</span><span class="stag">GitLab</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div>
+        <span class="exp-period">sept. 2024 — août 2025</span>
+        <span class="exp-type">Alternance · 1 an</span>
+      </div>
+      <div>
+        <div class="exp-company">Crédit Agricole Assurances</div>
+        <div class="exp-role">Concepteur développeur décisionnel · Service IT, Digital & Data</div>
+        <ul class="exp-missions">
+          <li>Analyser, concevoir et développer des indicateurs pour une application de suivi de l'activité</li>
+          <li>Organiser la collecte et l'accessibilité des données en collaboration avec les équipes métier, tout en assurant un traitement sécurisé de volumes importants</li>
+          <li>Réaliser des présentations au service pour exposer les analyses et résultats</li>
+        </ul>
+        <div class="exp-stack">
+          <span class="stag">GitLab</span><span class="stag">Python</span><span class="stag">SQL</span><span class="stag">Django</span><span class="stag">Pandas</span><span class="stag">Matplotlib</span><span class="stag">Power Point</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div>
+        <span class="exp-period">juin — août 2024</span>
+        <span class="exp-type">Stage · 3 mois</span>
+      </div>
+      <div>
+        <div class="exp-company">Crédit Agricole Assurances</div>
+        <div class="exp-role">Analyste de données · Service IT, Digital & Data</div>
+        <ul class="exp-missions">
+          <li>Appliquer des méthodes analytiques pour transformer et nettoyer des données afin de produire des tableaux de bord</li>
+          <li>Collaborer avec les équipes pour adapter les solutions de l'entreprise</li>
+        </ul>
+        <div class="exp-stack">
+          <span class="stag">DAX</span><span class="stag">Power BI</span><span class="stag">Excel</span><span class="stag">GitLab</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FORMATION -->
+<div class="section-wrap reveal" id="education">
+  <div class="section-header">
+    <div class="section-num">04 — Formation</div>
+    <h2 class="s-title">Parcours<br><em>académique</em></h2>
+  </div>
+  <div class="edu-list">
+
+    <div class="edu-item">
+      <div class="edu-years">2024 — 2028</div>
+      <div>
+        <div class="edu-school">ESILV — École Supérieure d'Ingénieurs Léonard de Vinci</div>
+        <div class="edu-degree">Cycle Ingénieur · Majeure Data & Intelligence Artificielle · Promotion 2028</div>
+        <p class="edu-detail">Formation d'ingénieur sur 3 ans en alternance, avec une spécialisation progressive en Data & IA.</p>
+        <div class="edu-courses">
+          <strong>1ère année</strong>
+          <ul>
+            <li>Optimisation, Fondamentaux de l'IA, Méthodes numériques, Équations différentielles, Sciences de l'ingénieur, Soft skills</li>
+          </ul>
+        </div>
+        <div class="edu-courses" style="margin-top:0.6rem;">
+          <strong>Master 1 & 2 (à venir)</strong>
+          <ul>
+            <li>Machine Learning, Deep Learning, Data Engineering, MLOps — et autres cours de la majeure Data & IA</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="edu-item">
+      <div class="edu-years">2023 — 2024</div>
+      <div>
+        <div class="edu-school">Efrei</div>
+        <div class="edu-degree">Bachelor Informatique — Grade de Licence · 3ème année Ingénierie Numérique</div>
+        <p class="edu-detail">Data visualisation, intégration d'APIs, gestion de projet Agile. Mémoire : qualité et gouvernance des données.</p>
+        <div class="edu-courses" style="margin-top:0.6rem;">
+          <strong>Projets réalisés</strong>
+          <ul>
+            <li>Jeu de casino <em>Click</em> — utilisation d'une API, collecte et analyse des données, développement avec Symfony</li>
+          </ul>
+        </div>
+        <!-- Mémoire -->
+        <div class="memoire-card">
+          <div class="memoire-header">
+            <div class="memoire-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            </div>
+            <div>
+              <div class="memoire-label">Mémoire de fin de Bachelor</div>
+              <div class="memoire-title">Qualité de données & Gouvernance</div>
+            </div>
+          </div>
+          <p class="memoire-question">« En quoi la montée en puissance du Big Data et de l'IA conduit à l'émergence d'une gouvernance et d'une qualité des données devenues indispensables ? »</p>
+          <div class="memoire-meta">
+            <span class="memoire-tag">Crédit Agricole Assurances</span>
+            <span class="memoire-tag">Efrei · 2024–2025</span>
+            <span class="memoire-tag">Encadrant : Mme Léa Delacroix</span>
+          </div>
+          <a href="Memoire_Alice_Quentrec_Fin_de_Licence.docx" download class="memoire-dl">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Télécharger le mémoire
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="edu-item">
+      <div class="edu-years">2022 — 2023<br><br><span style="font-size:0.68rem;color:#c8bfb0;">Échange · avr–mai 2024</span></div>
+      <div>
+        <div class="edu-school">Efrei</div>
+        <div class="edu-degree">2ème année Licence Ingénierie Numérique</div>
+        <p class="edu-detail">Dev web & mobile, MongoDB, PostgreSQL, Business Intelligence, gestion de projet (cycle en V).</p>
+        <div class="edu-courses" style="margin-top:0.6rem;">
+          <strong>Projets réalisés</strong>
+          <ul>
+            <li>Site <em>Rick & Morty</em> — développement en HTML, CSS et JavaScript avec récupération et analyse de données via une API</li>
+            <li>Application de gestion d'emails — intégration de l'authentification OAuth Microsoft Outlook en Vue.js, sécurisation des données utilisateur</li>
+            <li>Site de vente en ligne — développé en React.js et JavaScript avec base de données MongoDB</li>
+          </ul>
+        </div>
+        <span class="edu-badge">🇪🇪 Échange universitaire · Taltech, Tallinn, Estonie</span>
+        <div class="edu-courses" style="margin-top:0.8rem;">
+          <strong>Cours suivis à Taltech</strong>
+          <ul>
+            <li>Project Management · Artificial Intelligence · Digital Transformation & Digital Ecosystem · Monitoring / Business Intelligence</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="edu-item">
+      <div class="edu-years">2021 — 2022<br><br><span style="font-size:0.68rem;color:#c8bfb0;">Échange · juin–juil. 2023</span></div>
+      <div>
+        <div class="edu-school">ECE</div>
+        <div class="edu-degree">1ère année Licence Ingénierie Numérique</div>
+        <p class="edu-detail">Modélisation de données, Data Cleaning, infrastructure & virtualisation, sécurité des réseaux.</p>
+        <div class="edu-courses" style="margin-top:0.6rem;">
+          <strong>Projets réalisés</strong>
+          <ul>
+            <li>Site web pour un musée — développé en HTML, CSS et PHP avec base de données MySQL</li>
+            <li>Site d'achat en ligne — e-commerce complet intégrant une base de données MySQL pour le backend</li>
+          </ul>
+        </div>
+        <span class="edu-badge">🇬🇧 Échange universitaire · Omnes Education, Londres</span>
+        <div class="edu-courses" style="margin-top:0.8rem;">
+          <strong>Cours suivis à Omnes Education, Londres</strong>
+          <ul>
+            <li>Leadership Management, Business English, Professional Writing — dans un contexte international et dynamique, avec un renforcement significatif de la pratique de l'anglais professionnel.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="edu-item">
+      <div class="edu-years">2019 — 2022</div>
+      <div>
+        <div class="edu-school">Lycée Jean de la Fontaine · Paris 16ème</div>
+        <div class="edu-degree">Baccalauréat — Spécialités Maths & Physique-Chimie</div>
+        <p class="edu-detail">Spécialités Mathématiques et Physique-Chimie. Certification Pix.</p>
+      </div>
+    </div>
+
+    <div class="edu-item">
+      <div class="edu-years">2015 — 2019</div>
+      <div>
+        <div class="edu-school">Collège Notre-Dame des Oiseaux · Paris 16ème</div>
+        <div class="edu-degree">Brevet des collèges</div>
+        <p class="edu-detail">Enseignement général avec une appétence pour les mathématiques et les sciences.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- PROJETS -->
+<div class="section-wrap reveal" id="extras">
+  <div class="section-header">
+    <div class="section-num">05 — Plus</div>
+    <h2 class="s-title">Langues &<br><em>engagements</em></h2>
+  </div>
+  <div class="extras-grid">
+    <div class="extras-col">
+      <h3>Langues</h3>
+      <div class="lang-list">
+        <div class="lang-item"><span class="lang-name">Français</span><div class="lang-bar-wrap"><div class="lang-bar" style="width:100%"></div></div><span class="lang-level">Natif</span></div>
+        <div class="lang-item"><span class="lang-name">Anglais</span><div class="lang-bar-wrap"><div class="lang-bar" style="width:50%"></div></div><span class="lang-level">B1</span></div>
+        <div class="lang-item"><span class="lang-name">Espagnol</span><div class="lang-bar-wrap"><div class="lang-bar" style="width:30%"></div></div><span class="lang-level">A2</span></div>
+      </div>
+
+      <h3 style="margin-top:2.5rem;">Permis</h3>
+      <div class="skill-pills" style="margin-top:0.8rem;">
+        <span class="pill">🚗 Permis B</span>
+        <span class="pill">⛵ Permis bateau</span>
+      </div>
+    </div>
+
+    <div class="extras-col">
+      <h3>Engagements & activités</h3>
+      <div class="interest-list">
+        <div class="interest-item">
+          <strong>Associations étudiantes</strong>
+          Photographe pour l'association EPS de l'école — couverture des événements et productions visuelles.
+        </div>
+        <div class="interest-item">
+          <strong>Hôtesse d'événementiel — Agence Profil (DSD)</strong>
+          Accueil au Parc des Princes lors des matchs de foot, chez Céline et au Printemps. Présence professionnelle, service client et compétences relationnelles.
+        </div>
+        <div class="interest-item">
+          <strong>Professeure particulière — Mathématiques</strong>
+          Enseignement des mathématiques avec responsabilité et dévouement. Accompagnement personnalisé d'élèves.
+        </div>
+        <div class="interest-item">
+          <strong>Scoutisme</strong>
+          Après 9 ans de scoutisme, j'ai été cheftaine pendant 2 ans d'un groupe de 24 garçons (8–12 ans). Formée PSC1 et CEP1 — responsabilité, pédagogie et leadership.
+        </div>
+        <div class="interest-item">
+          <strong>Sports & loisirs</strong>
+          Danse, course à pied, tennis, padel. Voyages culturels et découvertes internationales.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-wrap reveal" id="projects">
+  <div class="section-header">
+    <div class="section-num">06 — Projets</div>
+    <h2 class="s-title">Mes projets<br><em>GitHub</em></h2>
+  </div>
+
+
+  <div class="projects-filter">
+    <button class="filter-btn active" data-filter="all">Tous</button>
+    <button class="filter-btn" data-filter="data">Data / ML</button>
+    <button class="filter-btn" data-filter="ia">IA / Cyber</button>
+    <button class="filter-btn" data-filter="web">Web</button>
+    <button class="filter-btn" data-filter="mobile">Mobile</button>
+    <button class="filter-btn" data-filter="jeu">Jeux</button>
+  </div>
+
+  <div class="projects-grid">
+
+    <!-- ★ PROJET PHARE 1 — Verifly Credit IA -->
+    <a href="https://github.com/alicequentrec/Verifly-Credit-IA" target="_blank" class="proj-card featured" data-cat="data ia">
+      <div class="proj-banner" style="background:linear-gradient(135deg,#0a1628,#162d50);">
+        <svg width="100%" height="150" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="150" fill="#0a1628"/><rect x="0" y="0" width="300" height="150" fill="url(#gcredit)" opacity="0.6"/><defs><linearGradient id="gcredit" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0a1628"/><stop offset="100%" stop-color="#1e4080"/></linearGradient></defs><rect x="30" y="25" width="110" height="100" rx="8" fill="#0f2240" stroke="#3b82f6" stroke-width="1.5" opacity="0.9"/><text x="85" y="45" font-family="monospace" font-size="8" fill="#60a5fa" text-anchor="middle" opacity="0.9">CREDIT SCORE</text><rect x="44" y="55" width="82" height="8" rx="4" fill="#1e3a5f"/><rect x="44" y="55" width="62" height="8" rx="4" fill="#22c55e" opacity="0.85"/><rect x="44" y="70" width="82" height="8" rx="4" fill="#1e3a5f"/><rect x="44" y="70" width="45" height="8" rx="4" fill="#f59e0b" opacity="0.85"/><rect x="44" y="85" width="82" height="8" rx="4" fill="#1e3a5f"/><rect x="44" y="85" width="72" height="8" rx="4" fill="#ef4444" opacity="0.7"/><text x="85" y="110" font-family="monospace" font-size="9" fill="#3b82f6" text-anchor="middle" opacity="0.7">GradientBoosting</text><circle cx="210" cy="75" r="42" fill="none" stroke="#22c55e" stroke-width="3" opacity="0.7"/><circle cx="210" cy="75" r="42" fill="none" stroke="#22c55e" stroke-width="3" stroke-dasharray="198 66" stroke-dashoffset="-33" opacity="0.9"/><text x="210" y="70" font-family="monospace" font-size="18" fill="#22c55e" text-anchor="middle" font-weight="bold">A+</text><text x="210" y="84" font-family="monospace" font-size="8" fill="#4ade80" text-anchor="middle">Bâle III</text><circle cx="210" cy="75" r="34" fill="none" stroke="#1e3a5f" stroke-width="1" opacity="0.5"/><polyline points="255,130 265,120 270,125 280,108" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" opacity="0.6"/></svg>
+      </div>
+      <div class="proj-body">
+        <div class="proj-top"><div class="proj-name">Verifly Credit IA</div><div class="proj-arrow">↗</div></div>
+        <p class="proj-desc">Solution experte de scoring bancaire alliant GradientBoosting et explicabilité. Évaluation du risque de défaut, décisions automatisées selon Bâle III et taux dynamiques, le tout via un dashboard Streamlit interactif.</p>
+        <div class="proj-stack"><span class="proj-stag">Python</span><span class="proj-stag">Scikit-learn</span><span class="proj-stag">Streamlit</span><span class="proj-stag">Machine Learning</span><span class="proj-stag">Bâle III</span></div>
+        <div class="proj-footer"><span class="proj-lang"><span class="lang-dot" style="background:#3572A5"></span> Python</span></div>
+      </div>
+    </a>
+
+    <!-- ★ PROJET PHARE 2 — VulnTrack ANSSI -->
+    <!-- Sentinelle Alpine -->
+    <a href="https://github.com/alicequentrec/Sentinelle-Alpine" target="_blank" class="proj-card featured" data-cat="data ia">
+      <div class="proj-banner" style="background:linear-gradient(135deg,#0a0f1e,#121d3a);">
+        <svg width="100%" height="160" viewBox="0 0 300 160" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="160" fill="#0a0f1e"/><polyline points="20,130 50,95 75,110 100,70 130,85 155,50 180,65 210,35 240,55 270,30 290,45" fill="none" stroke="#3b82f6" stroke-width="2" opacity="0.8"/><polyline points="20,130 50,105 75,115 100,90 130,100 155,75 180,80 210,60 240,70 270,50 290,58" fill="none" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.5"/><rect x="20" y="135" width="270" height="1" fill="#1e3a5f" opacity="0.4"/><rect x="155" y="8" width="80" height="22" rx="4" fill="#0f1d35" stroke="#3b82f6" stroke-width="1"/><text x="195" y="23" font-family="monospace" font-size="7" fill="#60a5fa" text-anchor="middle">LSTM Model</text><circle cx="210" cy="35" r="3" fill="#3b82f6" opacity="0.9"/><line x1="210" y1="35" x2="210" y2="28" stroke="#3b82f6" stroke-width="1" stroke-dasharray="2,2" opacity="0.6"/><rect x="20" y="8" width="65" height="45" rx="5" fill="#0f1d35" stroke="#f59e0b" stroke-width="1" opacity="0.8"/><text x="52" y="22" font-family="monospace" font-size="6" fill="#fbbf24" text-anchor="middle">VaR 95%</text><text x="52" y="34" font-family="monospace" font-size="11" fill="#f59e0b" text-anchor="middle" font-weight="bold">2.4%</text><text x="52" y="46" font-family="monospace" font-size="6" fill="#fcd34d" text-anchor="middle">Monte Carlo</text><rect x="95" y="8" width="50" height="22" rx="4" fill="#0f1d35" stroke="#22c55e" stroke-width="1" opacity="0.7"/><text x="120" y="23" font-family="monospace" font-size="7" fill="#4ade80" text-anchor="middle">RSI: 62</text><rect x="230" y="100" width="55" height="40" rx="4" fill="#0f1d35" stroke="#6366f1" stroke-width="1" opacity="0.7"/><rect x="238" y="112" width="8" height="18" rx="1" fill="#6366f1" opacity="0.6"/><rect x="250" y="108" width="8" height="22" rx="1" fill="#3b82f6" opacity="0.7"/><rect x="262" y="115" width="8" height="15" rx="1" fill="#22c55e" opacity="0.6"/><text x="257" y="108" font-family="monospace" font-size="5" fill="#818cf8" text-anchor="middle">Vol.</text></svg>
+      </div>
+      <div class="proj-body">
+        <div class="proj-top"><div class="proj-name">Sentinelle Alpine</div><div class="proj-arrow">↗</div></div>
+        <p class="proj-desc">Application d'intelligence financière alliant Deep Learning et Finance Quantitative. Prédictions LSTM, analyse de risque avancée (VaR, Monte Carlo) et indicateurs techniques interactifs via Streamlit.</p>
+        <div class="proj-stack"><span class="proj-stag">Python</span><span class="proj-stag">Deep Learning</span><span class="proj-stag">LSTM</span><span class="proj-stag">Streamlit</span><span class="proj-stag">Finance Quantitative</span></div>
+        <div class="proj-footer"><span class="proj-lang"><span class="lang-dot" style="background:#3572A5"></span> Python</span></div>
+      </div>
+    </a>
+
+    <!-- ★ PROJET — Tic Tac Toe Ultimate IA -->
+    <a href="https://github.com/alicequentrec?tab=repositories" target="_blank" class="proj-card featured" data-cat="ia jeu">
+      <div class="proj-banner" style="background:linear-gradient(135deg,#0f0a1e,#1a1035);">
+        <svg width="100%" height="150" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg">
+          <rect width="300" height="150" fill="#0f0a1e"/>
+          <!-- Grille 3x3 externe -->
+          <line x1="80" y1="20" x2="80" y2="130" stroke="#6d28d9" stroke-width="2" opacity="0.5"/>
+          <line x1="140" y1="20" x2="140" y2="130" stroke="#6d28d9" stroke-width="2" opacity="0.5"/>
+          <line x1="20" y1="60" x2="160" y2="60" stroke="#6d28d9" stroke-width="2" opacity="0.5"/>
+          <line x1="20" y1="100" x2="160" y2="100" stroke="#6d28d9" stroke-width="2" opacity="0.5"/>
+          <!-- Mini grilles internes -->
+          <rect x="26" y="26" width="48" height="28" rx="3" fill="#1e0a3a" opacity="0.7"/>
+          <line x1="34" y1="26" x2="34" y2="54" stroke="#a78bfa" stroke-width="1" opacity="0.4"/>
+          <line x1="42" y1="26" x2="42" y2="54" stroke="#a78bfa" stroke-width="1" opacity="0.4"/>
+          <line x1="50" y1="26" x2="50" y2="54" stroke="#a78bfa" stroke-width="1" opacity="0.4"/>
+          <line x1="58" y1="26" x2="58" y2="54" stroke="#a78bfa" stroke-width="1" opacity="0.4"/>
+          <line x1="66" y1="26" x2="66" y2="54" stroke="#a78bfa" stroke-width="1" opacity="0.4"/>
+          <line x1="26" y1="36" x2="74" y2="36" stroke="#a78bfa" stroke-width="1" opacity="0.4"/>
+          <line x1="26" y1="46" x2="74" y2="46" stroke="#a78bfa" stroke-width="1" opacity="0.4"/>
+          <!-- X gagnant -->
+          <line x1="88" y1="68" x2="132" y2="92" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+          <line x1="132" y1="68" x2="88" y2="92" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+          <!-- Badge IA -->
+          <rect x="175" y="20" width="110" height="110" rx="10" fill="#12092a" stroke="#7c3aed" stroke-width="1.5" opacity="0.9"/>
+          <text x="230" y="45" font-family="monospace" font-size="8" fill="#a78bfa" text-anchor="middle">NEGAMAX AI</text>
+          <text x="230" y="60" font-family="monospace" font-size="7" fill="#6d28d9" text-anchor="middle">α-β Pruning</text>
+          <rect x="188" y="68" width="84" height="6" rx="3" fill="#1e0a3a"/>
+          <rect x="188" y="68" width="78" height="6" rx="3" fill="#7c3aed" opacity="0.85"/>
+          <text x="230" y="87" font-family="monospace" font-size="7" fill="#c4b5fd" text-anchor="middle">Depth: 9</text>
+          <text x="230" y="100" font-family="monospace" font-size="7" fill="#c4b5fd" text-anchor="middle">Win rate ~96%</text>
+          <text x="230" y="118" font-family="monospace" font-size="9" fill="#f59e0b" text-anchor="middle">Zobrist Hash</text>
+        </svg>
+      </div>
+      <div class="proj-body">
+        <div class="proj-top">
+          <div class="proj-name">Tic Tac Toe Ultimate IA</div>
+          
+          <div class="proj-arrow">↗</div>
+        </div>
+        <p class="proj-desc">IA de jeu en C++ pour le Ultimate Tic-Tac-Toe. Algorithme Negamax avec élagage Alpha-Bêta, approfondissement itératif, table de transposition (hachage Zobrist) et ordonnancement des coups. Taux de victoire ~96% contre un adversaire de niveau intermédiaire.</p>
+        <div class="proj-stack"><span class="proj-stag">C++</span><span class="proj-stag">Negamax</span><span class="proj-stag">Alpha-Bêta</span><span class="proj-stag">IA de jeu</span><span class="proj-stag">Zobrist</span></div>
+        <div class="proj-footer"><span class="proj-lang"><span class="lang-dot" style="background:#f34b7d"></span> C++</span></div>
+      </div>
+    </a>
+
+    <!-- ★ PROJET — Prévision de vente Walmart -->
+    <a href="https://github.com/alicequentrec?tab=repositories" target="_blank" class="proj-card featured" data-cat="data ia">
+      <div class="proj-banner" style="background:linear-gradient(135deg,#001a33,#003060);">
+        <svg width="100%" height="150" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg">
+          <rect width="300" height="150" fill="#001a33"/>
+          <!-- Barres de vente -->
+          <rect x="25" y="100" width="22" height="35" rx="2" fill="#0071ce" opacity="0.7"/>
+          <rect x="53" y="75" width="22" height="60" rx="2" fill="#0071ce" opacity="0.85"/>
+          <rect x="81" y="85" width="22" height="50" rx="2" fill="#0071ce" opacity="0.75"/>
+          <rect x="109" y="55" width="22" height="80" rx="2" fill="#ffc220" opacity="0.9"/>
+          <rect x="137" y="70" width="22" height="65" rx="2" fill="#0071ce" opacity="0.8"/>
+          <!-- Courbe prédiction -->
+          <polyline points="36,95 64,70 92,80 120,50 148,65 176,45 204,55 232,35 260,42" fill="none" stroke="#ffc220" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+          <circle cx="260" cy="42" r="4" fill="#ffc220"/>
+          <!-- Badge ML -->
+          <rect x="175" y="80" width="110" height="55" rx="6" fill="#00254a" stroke="#0071ce" stroke-width="1.2" opacity="0.9"/>
+          <text x="230" y="97" font-family="monospace" font-size="7" fill="#ffc220" text-anchor="middle">ML PIPELINE</text>
+          <text x="230" y="109" font-family="monospace" font-size="6.5" fill="#93c5fd" text-anchor="middle">Voting · Stacking</text>
+          <text x="230" y="127" font-family="monospace" font-size="7" fill="#60a5fa" text-anchor="middle">GridSearchCV</text>
+          <!-- Logo W -->
+          <text x="230" y="60" font-family="sans-serif" font-size="26" fill="#0071ce" text-anchor="middle" font-weight="bold" opacity="0.4">W</text>
+        </svg>
+      </div>
+      <div class="proj-body">
+        <div class="proj-top">
+          <div class="proj-name">Prévision de vente Walmart</div>
+          
+          <div class="proj-arrow">↗</div>
+        </div>
+        <p class="proj-desc">Pipeline ML complet de prévision des ventes Walmart. Régression, classification et clustering avec Voting & Stacking ensembles, GridSearchCV et configuration YAML. Documentation Jupyter et rapport jury.</p>
+        <div class="proj-stack"><span class="proj-stag">Python</span><span class="proj-stag">Scikit-learn</span><span class="proj-stag">Pandas</span><span class="proj-stag">Ensemble ML</span><span class="proj-stag">GridSearchCV</span></div>
+        <div class="proj-footer"><span class="proj-lang"><span class="lang-dot" style="background:#3572A5"></span> Python</span></div>
+      </div>
+    </a>
+
+    <!-- VulnTrack ANSSI -->
+    <a href="https://github.com/alicequentrec/VulnTrack-Python-ANSSI" target="_blank" class="proj-card featured" data-cat="data ia">
+      <div class="proj-banner" style="background:linear-gradient(135deg,#0c0618,#1a0d30);">
+        <svg width="100%" height="150" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="150" fill="#0c0618"/><circle cx="60" cy="75" r="38" fill="#1e0a3a" stroke="#a855f7" stroke-width="2" opacity="0.8"/><circle cx="60" cy="75" r="24" fill="#2e1065" opacity="0.6"/><polygon points="60,55 54,70 66,70" fill="#a855f7" opacity="0.85"/><rect x="52" y="72" width="16" height="12" rx="2" fill="#a855f7" opacity="0.85"/><text x="60" y="102" font-family="monospace" font-size="7" fill="#c084fc" text-anchor="middle">CERT-FR</text><rect x="120" y="20" width="80" height="25" rx="4" fill="#1a0d30" stroke="#7c3aed" stroke-width="1.5"/><text x="160" y="37" font-family="monospace" font-size="8" fill="#a78bfa" text-anchor="middle">CVE-2025-XXXX</text><rect x="120" y="52" width="80" height="25" rx="4" fill="#1a0d30" stroke="#ef4444" stroke-width="1.5"/><text x="160" y="61" font-family="monospace" font-size="7" fill="#ef4444" text-anchor="middle">CVSS 9.8</text><text x="160" y="72" font-family="monospace" font-size="6" fill="#fca5a5" text-anchor="middle">CRITIQUE</text><rect x="120" y="84" width="80" height="25" rx="4" fill="#1a0d30" stroke="#f59e0b" stroke-width="1.5"/><text x="160" y="93" font-family="monospace" font-size="7" fill="#f59e0b" text-anchor="middle">EPSS 0.87</text><text x="160" y="104" font-family="monospace" font-size="6" fill="#fcd34d" text-anchor="middle">HIGH RISK</text><line x1="98" y1="70" x2="118" y2="35" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.7"/><line x1="98" y1="75" x2="118" y2="65" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.7"/><line x1="98" y1="80" x2="118" y2="95" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.7"/><rect x="220" y="30" width="65" height="90" rx="5" fill="#0f0520" stroke="#6d28d9" stroke-width="1.5"/><text x="252" y="48" font-family="monospace" font-size="7" fill="#a78bfa" text-anchor="middle">ALERTES</text><rect x="228" y="55" width="50" height="4" rx="2" fill="#ef4444" opacity="0.8"/><rect x="228" y="64" width="38" height="4" rx="2" fill="#f59e0b" opacity="0.7"/><rect x="228" y="73" width="45" height="4" rx="2" fill="#22c55e" opacity="0.7"/><rect x="228" y="82" width="30" height="4" rx="2" fill="#3b82f6" opacity="0.6"/><circle cx="242" cy="105" r="8" fill="#22c55e" opacity="0.15"/><text x="252" y="108" font-family="monospace" font-size="8" fill="#22c55e" text-anchor="middle">✉</text><line x1="200" y1="35" x2="218" y2="50" stroke="#6d28d9" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/></svg>
+      </div>
+      <div class="proj-body">
+        <div class="proj-top"><div class="proj-name">VulnTrack ANSSI</div><div class="proj-arrow">↗</div></div>
+        <p class="proj-desc">Pipeline Python de veille cybersécurité exploitant les flux RSS du CERT-FR. Extraction de CVE, enrichissement via API MITRE et EPSS, analyses CSV, visualisations et alertes email automatisées.</p>
+        <div class="proj-stack"><span class="proj-stag">Python</span><span class="proj-stag">Cybersécurité</span><span class="proj-stag">ANSSI</span><span class="proj-stag">API MITRE</span><span class="proj-stag">EPSS/CVSS</span></div>
+        <div class="proj-footer"><span class="proj-lang"><span class="lang-dot" style="background:#3572A5"></span> Python</span></div>
+      </div>
+    </a>
+
+    <!-- ★ PROJET PHARE 3 — Verifly Fact-Checking -->
+    <!-- Data Quality Monitor -->
+    <a href="https://github.com/alicequentrec/Data-Quality-Monitor-AliceQuentrec" target="_blank" class="proj-card featured" data-cat="data">
+      <div class="proj-banner" style="background:linear-gradient(135deg,#0c1a12,#122a1c);">
+        <svg width="100%" height="160" viewBox="0 0 300 160" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="160" fill="#0c1a12"/><rect x="20" y="15" width="120" height="55" rx="6" fill="#0f2518" stroke="#22c55e" stroke-width="1.2"/><text x="80" y="32" font-family="monospace" font-size="7" fill="#4ade80" text-anchor="middle">QUALITY SCORE</text><text x="80" y="56" font-family="monospace" font-size="22" fill="#22c55e" text-anchor="middle" font-weight="bold">96.1</text><text x="110" y="56" font-family="monospace" font-size="9" fill="#86efac">/100</text><rect x="160" y="15" width="120" height="55" rx="6" fill="#0f2518" stroke="#16a34a" stroke-width="1"/><text x="220" y="30" font-family="monospace" font-size="6" fill="#86efac" text-anchor="middle">18 CONTRÔLES</text><rect x="172" y="36" width="42" height="5" rx="2" fill="#22c55e" opacity="0.9"/><text x="218" y="41" font-family="monospace" font-size="5" fill="#4ade80">OK</text><rect x="172" y="44" width="38" height="5" rx="2" fill="#22c55e" opacity="0.7"/><text x="214" y="49" font-family="monospace" font-size="5" fill="#4ade80">OK</text><rect x="172" y="52" width="44" height="5" rx="2" fill="#f59e0b" opacity="0.7"/><text x="220" y="57" font-family="monospace" font-size="5" fill="#fbbf24">WARN</text><rect x="172" y="60" width="40" height="5" rx="2" fill="#22c55e" opacity="0.6"/><text x="216" y="65" font-family="monospace" font-size="5" fill="#4ade80">OK</text><rect x="30" y="85" width="240" height="60" rx="5" fill="#0f2518" stroke="#166534" stroke-width="1" opacity="0.8"/><text x="150" y="100" font-family="monospace" font-size="7" fill="#4ade80" text-anchor="middle">DASHBOARD</text><rect x="42" y="108" width="30" height="28" rx="2" fill="#22c55e" opacity="0.2"/><rect x="42" y="118" width="30" height="18" rx="2" fill="#22c55e" opacity="0.5"/><rect x="80" y="108" width="30" height="28" rx="2" fill="#22c55e" opacity="0.2"/><rect x="80" y="112" width="30" height="24" rx="2" fill="#22c55e" opacity="0.4"/><rect x="118" y="108" width="30" height="28" rx="2" fill="#22c55e" opacity="0.2"/><rect x="118" y="122" width="30" height="14" rx="2" fill="#f59e0b" opacity="0.5"/><rect x="156" y="108" width="30" height="28" rx="2" fill="#22c55e" opacity="0.2"/><rect x="156" y="110" width="30" height="26" rx="2" fill="#22c55e" opacity="0.6"/><rect x="194" y="108" width="30" height="28" rx="2" fill="#22c55e" opacity="0.2"/><rect x="194" y="116" width="30" height="20" rx="2" fill="#22c55e" opacity="0.45"/><rect x="232" y="108" width="30" height="28" rx="2" fill="#22c55e" opacity="0.2"/><rect x="232" y="114" width="30" height="22" rx="2" fill="#22c55e" opacity="0.55"/></svg>
+      </div>
+      <div class="proj-body">
+        <div class="proj-top"><div class="proj-name">Data Quality Monitor</div><div class="proj-arrow">↗</div></div>
+        <p class="proj-desc">Outil automatisé d'audit de données. Scanne une base SQLite via 18 contrôles de qualité, génère un score global (96,1/100), un dashboard HTML interactif et un rapport PDF professionnel.</p>
+        <div class="proj-stack"><span class="proj-stag">Python</span><span class="proj-stag">SQLite</span><span class="proj-stag">Data Quality</span><span class="proj-stag">Dashboard</span><span class="proj-stag">PDF</span></div>
+        <div class="proj-footer"><span class="proj-lang"><span class="lang-dot" style="background:#3572A5"></span> Python</span></div>
+      </div>
+    </a>
+
+    <!-- Verifly Fact-Checking -->
+    <a href="https://github.com/alicequentrec/Verifly-Le-Fact-Checking-Intelligent" target="_blank" class="proj-card featured" data-cat="web ia">
+      <div class="proj-banner" style="background:linear-gradient(135deg,#081810,#0d2818);">
+        <svg width="100%" height="150" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="150" fill="#081810"/><rect x="25" y="25" width="120" height="100" rx="6" fill="#0a2215" stroke="#22c55e" stroke-width="1.5" opacity="0.9"/><rect x="33" y="35" width="104" height="8" rx="2" fill="#14532d" opacity="0.7"/><rect x="33" y="48" width="80" height="5" rx="2" fill="#166534" opacity="0.5"/><rect x="33" y="57" width="95" height="5" rx="2" fill="#166534" opacity="0.4"/><rect x="33" y="66" width="60" height="5" rx="2" fill="#166534" opacity="0.3"/><line x1="33" y1="80" x2="129" y2="80" stroke="#22c55e" stroke-width="0.5" opacity="0.4"/><circle cx="50" cy="98" r="12" fill="#14532d" stroke="#22c55e" stroke-width="1.5"/><polyline points="45,98 49,102 57,93" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><text x="75" y="95" font-family="monospace" font-size="7" fill="#4ade80">Fiable</text><text x="75" y="106" font-family="monospace" font-size="10" fill="#22c55e" font-weight="bold">87%</text><circle cx="220" cy="50" r="35" fill="none" stroke="#4ade80" stroke-width="2" opacity="0.6"/><circle cx="220" cy="50" r="25" fill="none" stroke="#22c55e" stroke-width="1.5" opacity="0.4"/><circle cx="220" cy="50" r="15" fill="#22c55e" opacity="0.15"/><text x="220" y="46" font-family="monospace" font-size="10" fill="#4ade80" text-anchor="middle">🔍</text><text x="220" y="58" font-family="monospace" font-size="7" fill="#86efac" text-anchor="middle">SCAN</text><line x1="145" y1="50" x2="183" y2="50" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="5,3" opacity="0.6"/><polygon points="180,47 186,50 180,53" fill="#22c55e" opacity="0.6"/><rect x="175" y="95" width="90" height="35" rx="5" fill="#0a2215" stroke="#16a34a" stroke-width="1"/><text x="220" y="110" font-family="monospace" font-size="7" fill="#86efac" text-anchor="middle">Sources vérifiées</text><rect x="185" y="117" width="12" height="8" rx="1" fill="#22c55e" opacity="0.8"/><rect x="200" y="119" width="12" height="6" rx="1" fill="#4ade80" opacity="0.6"/><rect x="215" y="115" width="12" height="10" rx="1" fill="#16a34a" opacity="0.7"/><rect x="230" y="118" width="12" height="7" rx="1" fill="#86efac" opacity="0.5"/></svg>
+      </div>
+      <div class="proj-body">
+        <div class="proj-top"><div class="proj-name">Verifly Fact-Checking</div><div class="proj-arrow">↗</div></div>
+        <p class="proj-desc">Application web de lutte contre la désinformation. Scraping via Puppeteer, analyse d'URL avec l'API Google Search, croisement avec des sources certifiées et calcul d'un score de fiabilité précis.</p>
+        <div class="proj-stack"><span class="proj-stag">Node.js</span><span class="proj-stag">Puppeteer</span><span class="proj-stag">Google API</span><span class="proj-stag">Fact-checking</span></div>
+        <div class="proj-footer"><span class="proj-lang"><span class="lang-dot" style="background:#f1e05a"></span> JavaScript</span></div>
+      </div>
+    </a>
+
+    <a href="https://github.com/alicequentrec/ProjetVerifly" target="_blank" class="proj-card" data-cat="data">
+      <div class="proj-banner" style="background:#0d2440;">
+        <svg width="100%" height="150" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="150" fill="#0d2440"/><rect x="0" y="0" width="300" height="150" fill="url(#gv)"/><defs><linearGradient id="gv" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0d2440"/><stop offset="100%" stop-color="#1e4080"/></linearGradient></defs><rect x="60" y="92" width="18" height="35" rx="2" fill="#3b82f6" opacity="0.9"/><rect x="86" y="72" width="18" height="55" rx="2" fill="#60a5fa" opacity="0.8"/><rect x="112" y="82" width="18" height="45" rx="2" fill="#3b82f6" opacity="0.9"/><rect x="138" y="58" width="18" height="69" rx="2" fill="#93c5fd" opacity="0.85"/><rect x="164" y="76" width="18" height="51" rx="2" fill="#60a5fa" opacity="0.8"/><rect x="190" y="65" width="18" height="62" rx="2" fill="#3b82f6" opacity="0.9"/><circle cx="155" cy="65" r="32" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="4"/><line x1="179" y1="89" x2="200" y2="110" stroke="rgba(255,255,255,0.85)" stroke-width="5" stroke-linecap="round"/><circle cx="236" cy="32" r="12" fill="#22c55e"/><polyline points="230,32 234,36 242,27" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="proj-body">
+        <div class="proj-top"><div class="proj-name">ProjetVerifly</div><div class="proj-arrow">↗</div></div>
+        <p class="proj-desc">Application de vérification et de validation de données. Collecte, traitement et contrôle qualité de données structurées avec reporting automatisé des anomalies.</p>
+        <div class="proj-stack"><span class="proj-stag">Python</span><span class="proj-stag">Data Cleaning</span><span class="proj-stag">Pandas</span></div>
+        <div class="proj-footer"><span class="proj-lang"><span class="lang-dot" style="background:#3572A5"></span> Python</span></div>
+      </div>
+    </a>
+
+    <a href="https://github.com/alicequentrec/NutriTrack" target="_blank" class="proj-card" data-cat="web">
+      <div class="proj-banner" style="background:#0a2218;">
+        <svg width="100%" height="150" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="150" fill="#0a2218"/><circle cx="240" cy="115" r="75" fill="#14532d" opacity="0.35"/><ellipse cx="110" cy="82" rx="50" ry="50" fill="none" stroke="#4ade80" stroke-width="2.5" opacity="0.7"/><ellipse cx="110" cy="82" rx="36" ry="36" fill="#14532d" opacity="0.4"/><ellipse cx="110" cy="82" rx="36" ry="36" fill="none" stroke="#4ade80" stroke-width="1" opacity="0.4"/><line x1="76" y1="48" x2="76" y2="116" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round" opacity="0.9"/><line x1="70" y1="48" x2="70" y2="66" stroke="#4ade80" stroke-width="2" stroke-linecap="round" opacity="0.6"/><line x1="82" y1="48" x2="82" y2="66" stroke="#4ade80" stroke-width="2" stroke-linecap="round" opacity="0.6"/><polyline points="168,118 190,95 210,105 232,78 252,88 274,55" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="232" cy="78" r="4" fill="#4ade80"/><circle cx="274" cy="55" r="5" fill="#4ade80"/><rect x="185" y="18" width="88" height="30" rx="8" fill="#166534" opacity="0.85"/><polygon points="205,48 215,48 210,58" fill="#166534" opacity="0.85"/><circle cx="207" cy="33" r="3.5" fill="#4ade80"/><circle cx="219" cy="33" r="3.5" fill="#4ade80"/><circle cx="231" cy="33" r="3.5" fill="#4ade80"/></svg>
+      </div>
+      <div class="proj-body">
+        <div class="proj-top"><div class="proj-name">NutriTrack</div><div class="proj-arrow">↗</div></div>
+        <p class="proj-desc">Site de nutrition avec chatbot intégré. Réalisé lors de l'échange à Taltech (Tallinn) — étude du besoin, gestion de projet, UX et développement full-stack.</p>
+        <div class="proj-stack"><span class="proj-stag">JavaScript</span><span class="proj-stag">Chatbot</span><span class="proj-stag">UX / UI</span></div>
+        <div class="proj-footer"><span class="proj-lang"><span class="lang-dot" style="background:#f1e05a"></span> JavaScript</span></div>
+      </div>
+    </a>
+
+    <a href="https://github.com/alicequentrec/node-authentication" target="_blank" class="proj-card" data-cat="web">
+      <div class="proj-banner" style="background:#1a0830;">
+        <svg width="100%" height="150" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="150" fill="#1a0830"/><circle cx="270" cy="130" r="80" fill="#4c1d95" opacity="0.18"/><rect x="116" y="68" width="68" height="56" rx="8" fill="#6d28d9" opacity="0.95"/><path d="M128 68 V54 a22 22 0 0 1 44 0 V68" fill="none" stroke="#a78bfa" stroke-width="5" stroke-linecap="round"/><circle cx="150" cy="90" r="10" fill="#c4b5fd"/><rect x="145" y="90" width="10" height="16" rx="5" fill="#c4b5fd"/><circle cx="52" cy="55" r="28" fill="#3b0764" stroke="#7c3aed" stroke-width="2" opacity="0.85"/><text x="52" y="51" font-family="sans-serif" font-size="8" fill="#a78bfa" text-anchor="middle">Token</text><text x="52" y="63" font-family="sans-serif" font-size="7" fill="#7c3aed" text-anchor="middle">JWT</text><line x1="80" y1="58" x2="114" y2="82" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="5,3" opacity="0.75"/><circle cx="248" cy="55" r="28" fill="#3b0764" stroke="#7c3aed" stroke-width="2" opacity="0.85"/><text x="248" y="51" font-family="sans-serif" font-size="8" fill="#a78bfa" text-anchor="middle">OAuth</text><text x="248" y="63" font-family="sans-serif" font-size="7" fill="#7c3aed" text-anchor="middle">2.0</text><line x1="220" y1="58" x2="186" y2="82" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="5,3" opacity="0.75"/><circle cx="52" cy="115" r="28" fill="#3b0764" stroke="#7c3aed" stroke-width="2" opacity="0.85"/><text x="52" y="111" font-family="sans-serif" font-size="8" fill="#a78bfa" text-anchor="middle">Bcrypt</text><text x="52" y="123" font-family="sans-serif" font-size="7" fill="#7c3aed" text-anchor="middle">Hash</text><line x1="80" y1="112" x2="114" y2="108" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="5,3" opacity="0.6"/><circle cx="248" cy="115" r="28" fill="#3b0764" stroke="#7c3aed" stroke-width="2" opacity="0.85"/><text x="248" y="111" font-family="sans-serif" font-size="8" fill="#a78bfa" text-anchor="middle">Session</text><text x="248" y="123" font-family="sans-serif" font-size="7" fill="#7c3aed" text-anchor="middle">Salt</text><line x1="220" y1="112" x2="186" y2="108" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="5,3" opacity="0.6"/></svg>
+      </div>
+      <div class="proj-body">
+        <div class="proj-top"><div class="proj-name">Node Authentication</div><div class="proj-arrow">↗</div></div>
+        <p class="proj-desc">Tutoriel complet sur les techniques d'authentification Node.js — des mots de passe en clair jusqu'au hashing, salting et OAuth. Bonnes pratiques de sécurité web.</p>
+        <div class="proj-stack"><span class="proj-stag">Node.js</span><span class="proj-stag">OAuth</span><span class="proj-stag">Sécurité</span></div>
+        <div class="proj-footer"><span class="proj-lang"><span class="lang-dot" style="background:#f1e05a"></span> JavaScript</span></div>
+      </div>
+    </a>
+
+    <a href="https://github.com/alicequentrec/SpringMVC-RESTful-Web-Services" target="_blank" class="proj-card" data-cat="web">
+      <div class="proj-banner" style="background:#0c2010;">
+        <svg width="100%" height="150" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="150" fill="#0c2010"/><circle cx="60" cy="75" r="34" fill="#14532d" opacity="0.9"/><text x="60" y="70" font-family="sans-serif" font-size="9" fill="#86efac" text-anchor="middle" font-weight="500">Client</text><text x="60" y="84" font-family="sans-serif" font-size="8" fill="#4ade80" text-anchor="middle">HTTP</text><rect x="122" y="42" width="56" height="66" rx="8" fill="#15803d" opacity="0.95"/><text x="150" y="62" font-family="sans-serif" font-size="8" fill="#fff" text-anchor="middle" font-weight="600">Spring</text><text x="150" y="75" font-family="sans-serif" font-size="7.5" fill="#bbf7d0" text-anchor="middle">MVC</text><circle cx="150" cy="90" r="8" fill="#4ade80" opacity="0.3"/><text x="150" y="94" font-family="sans-serif" font-size="7" fill="#4ade80" text-anchor="middle">REST</text><circle cx="240" cy="75" r="34" fill="#14532d" opacity="0.9"/><text x="240" y="70" font-family="sans-serif" font-size="9" fill="#86efac" text-anchor="middle" font-weight="500">Service</text><text x="240" y="84" font-family="sans-serif" font-size="8" fill="#4ade80" text-anchor="middle">JSON</text><line x1="94" y1="70" x2="122" y2="70" stroke="#4ade80" stroke-width="2.5" opacity="0.9"/><polygon points="118,66 125,70 118,74" fill="#4ade80"/><line x1="178" y1="70" x2="206" y2="70" stroke="#4ade80" stroke-width="2.5" opacity="0.9"/><polygon points="202,66 209,70 202,74" fill="#4ade80"/><line x1="206" y1="80" x2="178" y2="80" stroke="#86efac" stroke-width="1.5" stroke-dasharray="5,3" opacity="0.6"/><line x1="122" y1="80" x2="94" y2="80" stroke="#86efac" stroke-width="1.5" stroke-dasharray="5,3" opacity="0.6"/><rect x="95" y="118" width="110" height="20" rx="10" fill="#14532d" opacity="0.6"/><text x="150" y="132" font-family="sans-serif" font-size="9" fill="#4ade80" text-anchor="middle">RESTful · Java</text></svg>
+      </div>
+      <div class="proj-body">
+        <div class="proj-top"><div class="proj-name">Spring MVC REST</div><div class="proj-arrow">↗</div></div>
+        <p class="proj-desc">Services web RESTful développés avec Spring MVC — architecture backend en Java, gestion des routes, contrôleurs et réponses JSON.</p>
+        <div class="proj-stack"><span class="proj-stag">Java</span><span class="proj-stag">Spring MVC</span><span class="proj-stag">REST API</span></div>
+        <div class="proj-footer"><span class="proj-lang"><span class="lang-dot" style="background:#b07219"></span> Java</span></div>
+      </div>
+    </a>
+
+    <a href="https://github.com/alicequentrec/ReactJeu" target="_blank" class="proj-card" data-cat="jeu web">
+      <div class="proj-banner" style="background:#070e1f;">
+        <svg width="100%" height="150" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="150" fill="#070e1f"/><circle cx="150" cy="72" r="11" fill="#61dafb"/><ellipse cx="150" cy="72" rx="56" ry="22" fill="none" stroke="#61dafb" stroke-width="2" opacity="0.5"/><ellipse cx="150" cy="72" rx="56" ry="22" fill="none" stroke="#61dafb" stroke-width="2" opacity="0.5" transform="rotate(60 150 72)"/><ellipse cx="150" cy="72" rx="56" ry="22" fill="none" stroke="#61dafb" stroke-width="2" opacity="0.5" transform="rotate(120 150 72)"/><rect x="195" y="18" width="85" height="55" rx="14" fill="#132040" stroke="#61dafb" stroke-width="1.5" opacity="0.9"/><circle cx="213" cy="45" r="7" fill="#1e3a5f"/><circle cx="230" cy="45" r="7" fill="#1e3a5f"/><circle cx="257" cy="36" r="5" fill="#ef4444" opacity="0.9"/><circle cx="268" cy="45" r="5" fill="#22c55e" opacity="0.9"/><circle cx="257" cy="54" r="5" fill="#3b82f6" opacity="0.9"/><circle cx="246" cy="45" r="5" fill="#f59e0b" opacity="0.9"/><rect x="20" y="20" width="80" height="40" rx="6" fill="#132040" stroke="#61dafb" stroke-width="1" opacity="0.85"/><text x="60" y="36" font-family="monospace" font-size="8" fill="#61dafb" text-anchor="middle">SCORE</text><text x="60" y="52" font-family="monospace" font-size="16" fill="#fff" text-anchor="middle" font-weight="bold">1240</text><text x="38" y="130" font-size="14" fill="#f59e0b">★★★</text><text x="84" y="130" font-size="14" fill="#374151" opacity="0.5">★★</text></svg>
+      </div>
+      <div class="proj-body">
+        <div class="proj-top"><div class="proj-name">ReactJeu</div><div class="proj-arrow">↗</div></div>
+        <p class="proj-desc">Jeu interactif développé en React.js — composants dynamiques, gestion d'état et interactions utilisateur.</p>
+        <div class="proj-stack"><span class="proj-stag">React.js</span><span class="proj-stag">JavaScript</span><span class="proj-stag">Jeu</span></div>
+        <div class="proj-footer"><span class="proj-lang"><span class="lang-dot" style="background:#61dafb"></span> React</span></div>
+      </div>
+    </a>
+
+    <a href="https://github.com/alicequentrec/Todolist" target="_blank" class="proj-card" data-cat="web">
+      <div class="proj-banner" style="background:#18110a;">
+        <svg width="100%" height="150" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="150" fill="#18110a"/><circle cx="255" cy="125" r="60" fill="#78350f" opacity="0.25"/><rect x="65" y="15" width="170" height="122" rx="6" fill="#211808"/><rect x="65" y="15" width="18" height="122" rx="3" fill="#92400e" opacity="0.7"/><circle cx="65" cy="38" r="5" fill="none" stroke="#d97706" stroke-width="2"/><circle cx="65" cy="62" r="5" fill="none" stroke="#d97706" stroke-width="2"/><circle cx="65" cy="86" r="5" fill="none" stroke="#d97706" stroke-width="2"/><circle cx="65" cy="110" r="5" fill="none" stroke="#d97706" stroke-width="2"/><rect x="96" y="30" width="14" height="14" rx="3" fill="#22c55e"/><polyline points="99,37 103,41 108,33" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="118" y1="37" x2="215" y2="37" stroke="#4b5563" stroke-width="2" stroke-linecap="round"/><rect x="96" y="54" width="14" height="14" rx="3" fill="#22c55e"/><polyline points="99,61 103,65 108,57" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="118" y1="61" x2="200" y2="61" stroke="#4b5563" stroke-width="2" stroke-linecap="round"/><rect x="96" y="78" width="14" height="14" rx="3" fill="none" stroke="#d97706" stroke-width="2"/><line x1="118" y1="85" x2="218" y2="85" stroke="#9ca3af" stroke-width="2" stroke-linecap="round"/><rect x="96" y="102" width="14" height="14" rx="3" fill="none" stroke="#4b5563" stroke-width="1.5"/><line x1="118" y1="109" x2="195" y2="109" stroke="#374151" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/></svg>
+      </div>
+      <div class="proj-body">
+        <div class="proj-top"><div class="proj-name">Todolist</div><div class="proj-arrow">↗</div></div>
+        <p class="proj-desc">Application de gestion de tâches — création, modification, suppression et organisation de listes de tâches avec persistence des données.</p>
+        <div class="proj-stack"><span class="proj-stag">JavaScript</span><span class="proj-stag">CRUD</span></div>
+        <div class="proj-footer"><span class="proj-lang"><span class="lang-dot" style="background:#f1e05a"></span> JavaScript</span></div>
+      </div>
+    </a>
+
+    <a href="https://github.com/alicequentrec/Hackatthon" target="_blank" class="proj-card" data-cat="data web">
+      <div class="proj-banner" style="background:#110820;">
+        <svg width="100%" height="150" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="150" fill="#110820"/><circle cx="150" cy="75" r="95" fill="#4c1d95" opacity="0.15"/><polygon points="162,15 128,78 152,78 138,135 182,62 154,62" fill="#f59e0b" opacity="0.95"/><circle cx="52" cy="68" r="30" fill="none" stroke="#7c3aed" stroke-width="3" opacity="0.8"/><line x1="52" y1="68" x2="52" y2="46" stroke="#a78bfa" stroke-width="3" stroke-linecap="round"/><line x1="52" y1="68" x2="66" y2="74" stroke="#a78bfa" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="68" r="3.5" fill="#a78bfa"/><line x1="52" y1="38" x2="52" y2="33" stroke="#7c3aed" stroke-width="3" stroke-linecap="round"/><line x1="40" y1="41" x2="36" y2="37" stroke="#7c3aed" stroke-width="2.5" stroke-linecap="round"/><line x1="64" y1="41" x2="68" y2="37" stroke="#7c3aed" stroke-width="2.5" stroke-linecap="round"/><text x="52" y="115" font-family="monospace" font-size="13" fill="#7c3aed" text-anchor="middle" font-weight="bold">24H</text><circle cx="248" cy="55" r="24" fill="#fbbf24" opacity="0.1"/><circle cx="248" cy="55" r="24" fill="none" stroke="#fbbf24" stroke-width="2" opacity="0.65"/><line x1="240" y1="76" x2="256" y2="76" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/><line x1="243" y1="82" x2="253" y2="82" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" opacity="0.55"/><line x1="248" y1="31" x2="248" y2="25" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/><text x="248" y="118" font-family="monospace" font-size="9" fill="#a78bfa" text-anchor="middle">team work</text></svg>
+      </div>
+      <div class="proj-body">
+        <div class="proj-top"><div class="proj-name">Hackatthon</div><div class="proj-arrow">↗</div></div>
+        <p class="proj-desc">Projet réalisé lors d'un hackathon — développement rapide d'une solution technique en équipe sous contrainte de temps.</p>
+        <div class="proj-stack"><span class="proj-stag">Hackathon</span><span class="proj-stag">Travail d'équipe</span></div>
+        <div class="proj-footer"><span class="proj-lang"><span class="lang-dot" style="background:#888"></span> Mixed</span></div>
+      </div>
+    </a>
+
+    <a href="https://github.com/alicequentrec/ProjetBigMoney" target="_blank" class="proj-card" data-cat="web">
+      <div class="proj-banner" style="background:#091810;">
+        <svg width="100%" height="150" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="150" fill="#091810"/><line x1="38" y1="118" x2="275" y2="118" stroke="#166534" stroke-width="1" opacity="0.5"/><line x1="38" y1="90" x2="275" y2="90" stroke="#166534" stroke-width="0.5" stroke-dasharray="4,4" opacity="0.35"/><line x1="38" y1="62" x2="275" y2="62" stroke="#166534" stroke-width="0.5" stroke-dasharray="4,4" opacity="0.35"/><line x1="38" y1="34" x2="275" y2="34" stroke="#166534" stroke-width="0.5" stroke-dasharray="4,4" opacity="0.35"/><line x1="38" y1="22" x2="38" y2="118" stroke="#166534" stroke-width="1" opacity="0.5"/><polyline points="38,108 72,102 106,96 138,84 162,72 192,52 220,42 260,24" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><polygon points="38,108 72,102 106,96 138,84 162,72 192,52 220,42 260,24 260,118 38,118" fill="#4ade80" opacity="0.07"/><circle cx="192" cy="52" r="4" fill="#4ade80"/><circle cx="260" cy="24" r="5" fill="#4ade80"/><rect x="220" y="10" width="58" height="19" rx="4" fill="#14532d"/><text x="249" y="23" font-family="monospace" font-size="9" fill="#4ade80" text-anchor="middle">+18.4%  ↑</text><circle cx="65" cy="52" r="24" fill="#ca8a04" opacity="0.12"/><circle cx="65" cy="52" r="24" fill="none" stroke="#ca8a04" stroke-width="2" opacity="0.55"/><text x="65" y="58" font-family="serif" font-size="20" fill="#fbbf24" text-anchor="middle" opacity="0.9">€</text></svg>
+      </div>
+      <div class="proj-body">
+        <div class="proj-top"><div class="proj-name">ProjetBigMoney</div><div class="proj-arrow">↗</div></div>
+        <p class="proj-desc">Application de gestion financière — suivi de budget, transactions et visualisation de données financières personnelles.</p>
+        <div class="proj-stack"><span class="proj-stag">Fintech</span><span class="proj-stag">Gestion financière</span></div>
+        <div class="proj-footer"><span class="proj-lang"><span class="lang-dot" style="background:#f1e05a"></span> JavaScript</span></div>
+      </div>
+    </a>
+
+    <a href="https://github.com/alicequentrec/Taskflow" target="_blank" class="proj-card" data-cat="web">
+      <div class="proj-banner" style="background:#080f1a;">
+        <svg width="100%" height="150" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="150" fill="#080f1a"/><rect x="12" y="22" width="82" height="20" rx="4" fill="#172554"/><text x="53" y="36" font-family="sans-serif" font-size="8" fill="#93c5fd" text-anchor="middle">À faire</text><rect x="12" y="48" width="82" height="30" rx="4" fill="#0f172a" stroke="#1e40af" stroke-width="1"/><rect x="20" y="56" width="42" height="5" rx="2" fill="#3b82f6" opacity="0.7"/><rect x="20" y="66" width="58" height="4" rx="2" fill="#1e40af" opacity="0.6"/><rect x="12" y="85" width="82" height="30" rx="4" fill="#0f172a" stroke="#1e40af" stroke-width="1"/><rect x="20" y="93" width="55" height="5" rx="2" fill="#3b82f6" opacity="0.7"/><rect x="20" y="103" width="35" height="4" rx="2" fill="#1e40af" opacity="0.5"/><rect x="109" y="22" width="82" height="20" rx="4" fill="#14290a"/><text x="150" y="36" font-family="sans-serif" font-size="8" fill="#86efac" text-anchor="middle">En cours</text><rect x="109" y="48" width="82" height="30" rx="4" fill="#0a1f08" stroke="#16a34a" stroke-width="1.5"/><rect x="117" y="56" width="50" height="5" rx="2" fill="#4ade80" opacity="0.85"/><rect x="117" y="66" width="62" height="4" rx="2" fill="#166534" opacity="0.7"/><rect x="206" y="22" width="82" height="20" rx="4" fill="#1c1005"/><text x="247" y="36" font-family="sans-serif" font-size="8" fill="#fcd34d" text-anchor="middle">Terminé</text><rect x="206" y="48" width="82" height="30" rx="4" fill="#160c04" stroke="#d97706" stroke-width="1"/><rect x="214" y="56" width="36" height="5" rx="2" fill="#f59e0b" opacity="0.65"/><rect x="214" y="66" width="55" height="4" rx="2" fill="#92400e" opacity="0.6"/><rect x="206" y="85" width="82" height="30" rx="4" fill="#160c04" stroke="#d97706" stroke-width="1"/><rect x="214" y="93" width="48" height="5" rx="2" fill="#f59e0b" opacity="0.65"/><rect x="214" y="103" width="62" height="4" rx="2" fill="#92400e" opacity="0.5"/><line x1="94" y1="62" x2="109" y2="62" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="3,2" opacity="0.7"/><polygon points="107,59 112,62 107,65" fill="#3b82f6" opacity="0.7"/></svg>
+      </div>
+      <div class="proj-body">
+        <div class="proj-top"><div class="proj-name">Taskflow</div><div class="proj-arrow">↗</div></div>
+        <p class="proj-desc">Outil de gestion de flux de tâches et de workflow — organisation visuelle des étapes de projets et suivi d'avancement.</p>
+        <div class="proj-stack"><span class="proj-stag">Gestion de projet</span><span class="proj-stag">Workflow</span></div>
+        <div class="proj-footer"><span class="proj-lang"><span class="lang-dot" style="background:#f1e05a"></span> JavaScript</span></div>
+      </div>
+    </a>
+
+    <a href="https://github.com/alicequentrec/ProjetKotlin" target="_blank" class="proj-card" data-cat="mobile">
+      <div class="proj-banner" style="background:#100820;">
+        <svg width="100%" height="150" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="150" fill="#100820"/><circle cx="235" cy="80" r="65" fill="#3730a3" opacity="0.15"/><rect x="100" y="12" width="100" height="130" rx="14" fill="#1a1040" stroke="#7c3aed" stroke-width="2"/><rect x="108" y="24" width="84" height="100" rx="4" fill="#0a0818"/><rect x="125" y="15" width="50" height="9" rx="4.5" fill="#0a0818"/><rect x="114" y="30" width="72" height="9" rx="2" fill="#7c3aed" opacity="0.7"/><rect x="114" y="46" width="45" height="7" rx="2" fill="#4c1d95" opacity="0.8"/><rect x="114" y="59" width="62" height="7" rx="2" fill="#4c1d95" opacity="0.6"/><rect x="114" y="74" width="72" height="32" rx="5" fill="#2e1065" opacity="0.9"/><text x="150" y="95" font-family="monospace" font-size="16" fill="#a78bfa" text-anchor="middle" font-weight="bold">Kt</text><rect x="114" y="112" width="30" height="9" rx="2" fill="#4c1d95" opacity="0.7"/><rect x="150" y="112" width="36" height="9" rx="2" fill="#7c3aed" opacity="0.5"/><circle cx="150" cy="132" r="7" fill="none" stroke="#6d28d9" stroke-width="1.5"/><polygon points="40,35 72,35 72,75 56,57 40,75" fill="#7c3aed" opacity="0.85"/><polygon points="40,75 56,57 72,75" fill="#a78bfa" opacity="0.6"/></svg>
+      </div>
+      <div class="proj-body">
+        <div class="proj-top"><div class="proj-name">ProjetKotlin</div><div class="proj-arrow">↗</div></div>
+        <p class="proj-desc">Application mobile Android développée en Kotlin — développement natif Android avec gestion d'interface et de données.</p>
+        <div class="proj-stack"><span class="proj-stag">Kotlin</span><span class="proj-stag">Android</span><span class="proj-stag">Mobile</span></div>
+        <div class="proj-footer"><span class="proj-lang"><span class="lang-dot" style="background:#A97BFF"></span> Kotlin</span></div>
+      </div>
+    </a>
+
+    <a href="https://github.com/alicequentrec/Rick-et-Morty" target="_blank" class="proj-card" data-cat="web data">
+      <div class="proj-banner" style="background:#081208;">
+        <svg width="100%" height="150" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="150" fill="#081208"/><ellipse cx="150" cy="78" rx="55" ry="65" fill="#4ade80" opacity="0.07"/><ellipse cx="150" cy="78" rx="55" ry="65" fill="none" stroke="#4ade80" stroke-width="3" opacity="0.82"/><ellipse cx="150" cy="78" rx="40" ry="48" fill="none" stroke="#4ade80" stroke-width="1.5" opacity="0.42"/><ellipse cx="150" cy="78" rx="22" ry="28" fill="#86efac" opacity="0.08"/><line x1="105" y1="50" x2="90" y2="35" stroke="#4ade80" stroke-width="2.5" opacity="0.75"/><line x1="195" y1="50" x2="210" y2="35" stroke="#4ade80" stroke-width="2.5" opacity="0.75"/><circle cx="48" cy="35" r="26" fill="#0d2b0d" stroke="#16a34a" stroke-width="1.5" opacity="0.9"/><text x="48" y="31" font-family="sans-serif" font-size="8" fill="#4ade80" text-anchor="middle">/character</text><text x="48" y="43" font-family="sans-serif" font-size="9" fill="#86efac" text-anchor="middle" font-weight="600">826</text><line x1="74" y1="42" x2="95" y2="58" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.7"/><circle cx="252" cy="35" r="26" fill="#0d2b0d" stroke="#16a34a" stroke-width="1.5" opacity="0.9"/><text x="252" y="31" font-family="sans-serif" font-size="8" fill="#4ade80" text-anchor="middle">/episode</text><text x="252" y="43" font-family="sans-serif" font-size="9" fill="#86efac" text-anchor="middle" font-weight="600">51</text><line x1="226" y1="42" x2="205" y2="58" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.7"/><circle cx="48" cy="120" r="20" fill="#0d2b0d" stroke="#16a34a" stroke-width="1.5" opacity="0.85"/><text x="48" y="116" font-family="sans-serif" font-size="7.5" fill="#86efac" text-anchor="middle">JSON</text><text x="48" y="127" font-family="sans-serif" font-size="7" fill="#4ade80" text-anchor="middle">API</text><circle cx="252" cy="120" r="20" fill="#0d2b0d" stroke="#16a34a" stroke-width="1.5" opacity="0.85"/><text x="252" y="116" font-family="sans-serif" font-size="7.5" fill="#86efac" text-anchor="middle">Alive</text><text x="252" y="127" font-family="sans-serif" font-size="7" fill="#4ade80" text-anchor="middle">status</text></svg>
+      </div>
+      <div class="proj-body">
+        <div class="proj-top"><div class="proj-name">Rick & Morty</div><div class="proj-arrow">↗</div></div>
+        <p class="proj-desc">Site web développé en HTML, CSS et JavaScript avec récupération et analyse de données via l'API Rick & Morty — affichage dynamique des personnages et épisodes.</p>
+        <div class="proj-stack"><span class="proj-stag">JavaScript</span><span class="proj-stag">API REST</span><span class="proj-stag">HTML/CSS</span></div>
+        <div class="proj-footer"><span class="proj-lang"><span class="lang-dot" style="background:#f1e05a"></span> JavaScript</span></div>
+      </div>
+    </a>
+
+    <a href="https://github.com/alicequentrec/Daniel-Feau" target="_blank" class="proj-card" data-cat="web">
+      <div class="proj-banner" style="background:#111008;">
+        <svg width="100%" height="150" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="150" fill="#111008"/><polygon points="150,18 225,72 225,138 75,138 75,72" fill="#1e1a0a" stroke="#c8a850" stroke-width="2"/><polygon points="150,18 235,78 65,78" fill="#2a2410" stroke="#c8a850" stroke-width="2"/><rect x="128" y="102" width="44" height="36" rx="3" fill="#0d0c06" stroke="#c8a850" stroke-width="1.5"/><circle cx="165" cy="120" r="3" fill="#c8a850"/><rect x="84" y="92" width="32" height="28" rx="2" fill="#0d0c06" stroke="#c8a850" stroke-width="1.2"/><line x1="100" y1="92" x2="100" y2="120" stroke="#c8a850" stroke-width="0.8" opacity="0.6"/><line x1="84" y1="106" x2="116" y2="106" stroke="#c8a850" stroke-width="0.8" opacity="0.6"/><rect x="184" y="92" width="32" height="28" rx="2" fill="#0d0c06" stroke="#c8a850" stroke-width="1.2"/><line x1="200" y1="92" x2="200" y2="120" stroke="#c8a850" stroke-width="0.8" opacity="0.6"/><line x1="184" y1="106" x2="216" y2="106" stroke="#c8a850" stroke-width="0.8" opacity="0.6"/><line x1="35" y1="138" x2="265" y2="138" stroke="#c8a850" stroke-width="1.2" opacity="0.5"/><ellipse cx="42" cy="125" rx="16" ry="22" fill="#141e0a" opacity="0.8"/><rect x="39" y="134" width="6" height="7" fill="#1a1008"/><ellipse cx="258" cy="125" rx="16" ry="22" fill="#141e0a" opacity="0.8"/><rect x="255" y="134" width="6" height="7" fill="#1a1008"/><text x="150" y="58" font-family="serif" font-size="10" fill="#c8a850" text-anchor="middle" opacity="0.75">✦  Prestige  ✦</text></svg>
+      </div>
+      <div class="proj-body">
+        <div class="proj-top"><div class="proj-name">Daniel Féau</div><div class="proj-arrow">↗</div></div>
+        <p class="proj-desc">Site web immobilier inspiré de l'agence Daniel Féau — présentation de biens, navigation et interface utilisateur soignée.</p>
+        <div class="proj-stack"><span class="proj-stag">HTML</span><span class="proj-stag">CSS</span><span class="proj-stag">JavaScript</span></div>
+        <div class="proj-footer"><span class="proj-lang"><span class="lang-dot" style="background:#e34c26"></span> HTML</span></div>
+      </div>
+    </a>
+
+    <a href="https://github.com/alicequentrec/PROJET-NODE" target="_blank" class="proj-card" data-cat="web">
+      <div class="proj-banner" style="background:#081510;">
+        <svg width="100%" height="150" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="150" fill="#081510"/><circle cx="260" cy="30" r="50" fill="#14532d" opacity="0.2"/><polygon points="150,14 198,40 198,92 150,118 102,92 102,40" fill="none" stroke="#4ade80" stroke-width="2.5" opacity="0.8"/><polygon points="150,26 186,47 186,88 150,109 114,88 114,47" fill="#14532d" opacity="0.55"/><text x="150" y="72" font-family="sans-serif" font-size="20" fill="#4ade80" text-anchor="middle" font-weight="700">Node</text><text x="150" y="88" font-family="sans-serif" font-size="10" fill="#86efac" text-anchor="middle">JS</text><circle cx="48" cy="50" r="22" fill="#0a2218" stroke="#16a34a" stroke-width="1.5" opacity="0.9"/><text x="48" y="46" font-family="sans-serif" font-size="8" fill="#4ade80" text-anchor="middle">POST</text><text x="48" y="58" font-family="sans-serif" font-size="7" fill="#86efac" text-anchor="middle">/api</text><line x1="70" y1="52" x2="100" y2="62" stroke="#4ade80" stroke-width="1.5" opacity="0.7"/><circle cx="48" cy="100" r="22" fill="#0a2218" stroke="#16a34a" stroke-width="1.5" opacity="0.9"/><text x="48" y="96" font-family="sans-serif" font-size="8" fill="#86efac" text-anchor="middle">GET</text><text x="48" y="108" font-family="sans-serif" font-size="7" fill="#4ade80" text-anchor="middle">/users</text><line x1="70" y1="98" x2="100" y2="88" stroke="#4ade80" stroke-width="1.5" opacity="0.6"/><circle cx="252" cy="50" r="22" fill="#0a2218" stroke="#16a34a" stroke-width="1.5" opacity="0.9"/><text x="252" y="46" font-family="sans-serif" font-size="8" fill="#4ade80" text-anchor="middle">200</text><text x="252" y="58" font-family="sans-serif" font-size="7" fill="#86efac" text-anchor="middle">OK</text><line x1="200" y1="62" x2="230" y2="52" stroke="#86efac" stroke-width="1.5" stroke-dasharray="4,2" opacity="0.65"/><circle cx="252" cy="100" r="22" fill="#0a2218" stroke="#16a34a" stroke-width="1.5" opacity="0.9"/><text x="252" y="96" font-family="sans-serif" font-size="8" fill="#86efac" text-anchor="middle">data</text><text x="252" y="108" font-family="sans-serif" font-size="7" fill="#4ade80" text-anchor="middle">JSON</text><line x1="200" y1="88" x2="230" y2="98" stroke="#86efac" stroke-width="1.5" stroke-dasharray="4,2" opacity="0.55"/></svg>
+      </div>
+      <div class="proj-body">
+        <div class="proj-top"><div class="proj-name">Projet Node</div><div class="proj-arrow">↗</div></div>
+        <p class="proj-desc">Application backend développée avec Node.js — serveur, gestion des routes, API et interactions avec la base de données.</p>
+        <div class="proj-stack"><span class="proj-stag">Node.js</span><span class="proj-stag">Backend</span><span class="proj-stag">API</span></div>
+        <div class="proj-footer"><span class="proj-lang"><span class="lang-dot" style="background:#f1e05a"></span> JavaScript</span></div>
+      </div>
+    </a>
+
+    <a href="https://github.com/alicequentrec/vue.js" target="_blank" class="proj-card" data-cat="web">
+      <div class="proj-banner" style="background:#081510;">
+        <svg width="100%" height="150" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="150" fill="#081510"/><polygon points="150,10 192,10 150,82 108,10" fill="#41b883" opacity="0.95"/><polygon points="108,10 150,82 66,10" fill="#35495e" opacity="0.85"/><polygon points="192,10 234,10 150,135 66,10 108,10 150,82" fill="#41b883" opacity="0.4"/><rect x="14" y="100" width="118" height="40" rx="8" fill="#0a2218" stroke="#41b883" stroke-width="1.5"/><text x="73" y="116" font-family="sans-serif" font-size="9" fill="#41b883" text-anchor="middle" font-weight="600">Template</text><rect x="22" y="122" width="80" height="5" rx="2" fill="#4ade80" opacity="0.4"/><rect x="22" y="130" width="55" height="5" rx="2" fill="#4ade80" opacity="0.25"/><rect x="168" y="100" width="118" height="40" rx="8" fill="#0a2218" stroke="#41b883" stroke-width="1.5"/><text x="227" y="116" font-family="sans-serif" font-size="9" fill="#41b883" text-anchor="middle" font-weight="600">Script Setup</text><rect x="176" y="122" width="70" height="5" rx="2" fill="#4ade80" opacity="0.4"/><rect x="176" y="130" width="90" height="5" rx="2" fill="#4ade80" opacity="0.25"/></svg>
+      </div>
+      <div class="proj-body">
+        <div class="proj-top"><div class="proj-name">Vue.js App</div><div class="proj-arrow">↗</div></div>
+        <p class="proj-desc">Application front-end développée avec Vue.js — composants réactifs, gestion d'état et intégration OAuth Microsoft Outlook pour la gestion des emails.</p>
+        <div class="proj-stack"><span class="proj-stag">Vue.js</span><span class="proj-stag">OAuth</span><span class="proj-stag">Microsoft Outlook</span></div>
+        <div class="proj-footer"><span class="proj-lang"><span class="lang-dot" style="background:#41b883"></span> Vue</span></div>
+      </div>
+    </a>
+
+    <a href="https://github.com/alicequentrec/traqmuscu" target="_blank" class="proj-card" data-cat="data web">
+      <div class="proj-banner" style="background:#120808;">
+        <svg width="100%" height="150" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="150" fill="#120808"/><circle cx="255" cy="110" r="65" fill="#7f1d1d" opacity="0.2"/><rect x="110" y="62" width="80" height="20" rx="3" fill="#374151"/><rect x="92" y="50" width="24" height="44" rx="6" fill="#dc2626" opacity="0.9"/><rect x="98" y="43" width="12" height="58" rx="3" fill="#ef4444" opacity="0.8"/><rect x="184" y="50" width="24" height="44" rx="6" fill="#dc2626" opacity="0.9"/><rect x="190" y="43" width="12" height="58" rx="3" fill="#ef4444" opacity="0.8"/><text x="28" y="28" font-family="monospace" font-size="7.5" fill="#f87171" opacity="0.7">S1</text><rect x="38" y="20" width="44" height="7" rx="3" fill="#7f1d1d"/><rect x="38" y="20" width="28" height="7" rx="3" fill="#ef4444" opacity="0.8"/><text x="28" y="44" font-family="monospace" font-size="7.5" fill="#f87171" opacity="0.7">S4</text><rect x="38" y="36" width="44" height="7" rx="3" fill="#7f1d1d"/><rect x="38" y="36" width="40" height="7" rx="3" fill="#ef4444" opacity="0.95"/><polyline points="28,135 68,127 108,120 148,110 190,97 230,84 272,68" fill="none" stroke="#f87171" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/><circle cx="272" cy="68" r="4" fill="#ef4444"/><text x="268" y="60" font-family="monospace" font-size="7" fill="#fca5a5" text-anchor="middle">+32%</text></svg>
+      </div>
+      <div class="proj-body">
+        <div class="proj-top"><div class="proj-name">TraqMuscu</div><div class="proj-arrow">↗</div></div>
+        <p class="proj-desc">Application de tracking musculaire — suivi des séances d'entraînement, des exercices et des progressions avec visualisation des données.</p>
+        <div class="proj-stack"><span class="proj-stag">Tracking</span><span class="proj-stag">Data</span><span class="proj-stag">Sport</span></div>
+        <div class="proj-footer"><span class="proj-lang"><span class="lang-dot" style="background:#f1e05a"></span> JavaScript</span></div>
+      </div>
+    </a>
+
+    <a href="https://github.com/alicequentrec/smartbike" target="_blank" class="proj-card" data-cat="data mobile">
+      <div class="proj-banner" style="background:#06101a;">
+        <svg width="100%" height="150" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="150" fill="#06101a"/><circle cx="88" cy="100" r="40" fill="none" stroke="#3b82f6" stroke-width="3" opacity="0.8"/><circle cx="88" cy="100" r="6" fill="#3b82f6"/><line x1="88" y1="60" x2="88" y2="140" stroke="#3b82f6" stroke-width="1.5" opacity="0.4"/><line x1="48" y1="100" x2="128" y2="100" stroke="#3b82f6" stroke-width="1.5" opacity="0.4"/><line x1="60" y1="72" x2="116" y2="128" stroke="#3b82f6" stroke-width="1.5" opacity="0.4"/><line x1="116" y1="72" x2="60" y2="128" stroke="#3b82f6" stroke-width="1.5" opacity="0.4"/><circle cx="212" cy="100" r="40" fill="none" stroke="#3b82f6" stroke-width="3" opacity="0.8"/><circle cx="212" cy="100" r="6" fill="#3b82f6"/><line x1="212" y1="60" x2="212" y2="140" stroke="#3b82f6" stroke-width="1.5" opacity="0.4"/><line x1="172" y1="100" x2="252" y2="100" stroke="#3b82f6" stroke-width="1.5" opacity="0.4"/><polyline points="88,100 124,60 162,100 124,100 144,60 186,53 212,100" fill="none" stroke="#60a5fa" stroke-width="2.5" stroke-linejoin="round"/><line x1="186" y1="53" x2="190" y2="38" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round"/><line x1="182" y1="36" x2="198" y2="36" stroke="#60a5fa" stroke-width="3" stroke-linecap="round"/><rect x="215" y="14" width="74" height="46" rx="5" fill="#0c1f35" stroke="#3b82f6" stroke-width="1.5"/><text x="252" y="30" font-family="monospace" font-size="7" fill="#93c5fd" text-anchor="middle">Speed</text><text x="252" y="44" font-family="monospace" font-size="13" fill="#60a5fa" text-anchor="middle" font-weight="bold">28km/h</text><text x="252" y="55" font-family="monospace" font-size="6.5" fill="#3b82f6" text-anchor="middle">● GPS on</text></svg>
+      </div>
+      <div class="proj-body">
+        <div class="proj-top"><div class="proj-name">SmartBike</div><div class="proj-arrow">↗</div></div>
+        <p class="proj-desc">Application connectée pour vélo intelligent — collecte de données de trajet, suivi des performances et analyse des données de mobilité.</p>
+        <div class="proj-stack"><span class="proj-stag">IoT</span><span class="proj-stag">Data</span><span class="proj-stag">Mobilité</span></div>
+        <div class="proj-footer"><span class="proj-lang"><span class="lang-dot" style="background:#888"></span> Mixed</span></div>
+      </div>
+    </a>
+
+    <a href="https://github.com/alicequentrec/Le-Bon-Coin" target="_blank" class="proj-card" data-cat="web">
+      <div class="proj-banner" style="background:#130d04;">
+        <svg width="100%" height="150" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="150" fill="#130d04"/><rect x="12" y="18" width="132" height="55" rx="5" fill="#211508" stroke="#d97706" stroke-width="1.5"/><rect x="20" y="26" width="42" height="32" rx="3" fill="#2a1a08" stroke="#92400e" stroke-width="1"/><text x="41" y="46" font-size="18" text-anchor="middle" fill="#f59e0b" opacity="0.8">🏠</text><rect x="70" y="30" width="64" height="7" rx="2" fill="#92400e" opacity="0.7"/><rect x="70" y="43" width="44" height="6" rx="2" fill="#78350f" opacity="0.6"/><text x="70" y="68" font-family="monospace" font-size="10" fill="#f59e0b" font-weight="bold">450 €</text><rect x="156" y="18" width="132" height="55" rx="5" fill="#211508" stroke="#d97706" stroke-width="1.5"/><rect x="164" y="26" width="42" height="32" rx="3" fill="#2a1a08" stroke="#92400e" stroke-width="1"/><text x="185" y="46" font-size="18" text-anchor="middle" fill="#f59e0b" opacity="0.8">🚗</text><rect x="214" y="30" width="60" height="7" rx="2" fill="#92400e" opacity="0.7"/><rect x="214" y="43" width="40" height="6" rx="2" fill="#78350f" opacity="0.6"/><text x="214" y="68" font-family="monospace" font-size="10" fill="#f59e0b" font-weight="bold">8 500 €</text><rect x="12" y="82" width="132" height="55" rx="5" fill="#211508" stroke="#d97706" stroke-width="1.5"/><rect x="20" y="90" width="42" height="32" rx="3" fill="#2a1a08" stroke="#92400e" stroke-width="1"/><text x="41" y="110" font-size="18" text-anchor="middle" fill="#f59e0b" opacity="0.8">💻</text><rect x="70" y="94" width="64" height="7" rx="2" fill="#92400e" opacity="0.7"/><rect x="70" y="107" width="44" height="6" rx="2" fill="#78350f" opacity="0.6"/><text x="70" y="132" font-family="monospace" font-size="10" fill="#f59e0b" font-weight="bold">320 €</text><rect x="156" y="90" width="132" height="32" rx="16" fill="#211508" stroke="#d97706" stroke-width="1.5"/><text x="222" y="111" font-family="monospace" font-size="8.5" fill="#92400e" text-anchor="middle">🔍  Rechercher...</text></svg>
+      </div>
+      <div class="proj-body">
+        <div class="proj-top"><div class="proj-name">Le Bon Coin</div><div class="proj-arrow">↗</div></div>
+        <p class="proj-desc">Clone du site Le Bon Coin — plateforme de petites annonces avec création, recherche et filtrage d'annonces, intégrant une base de données.</p>
+        <div class="proj-stack"><span class="proj-stag">PHP</span><span class="proj-stag">MySQL</span><span class="proj-stag">HTML/CSS</span></div>
+        <div class="proj-footer"><span class="proj-lang"><span class="lang-dot" style="background:#4F5D95"></span> PHP</span></div>
+      </div>
+    </a>
+
+    <a href="https://github.com/alicequentrec/Site-Mus-e" target="_blank" class="proj-card" data-cat="web">
+      <div class="proj-banner" style="background:#0e0e18;">
+        <svg width="100%" height="150" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="150" fill="#0e0e18"/><rect x="40" y="128" width="220" height="8" rx="2" fill="#6366f1" opacity="0.6"/><rect x="30" y="118" width="240" height="12" rx="2" fill="#4f46e5" opacity="0.5"/><rect x="62" y="42" width="18" height="78" rx="2" fill="#4338ca" opacity="0.7"/><rect x="96" y="42" width="18" height="78" rx="2" fill="#4338ca" opacity="0.7"/><rect x="130" y="42" width="18" height="78" rx="2" fill="#4338ca" opacity="0.7"/><rect x="164" y="42" width="18" height="78" rx="2" fill="#4338ca" opacity="0.7"/><rect x="198" y="42" width="18" height="78" rx="2" fill="#4338ca" opacity="0.7"/><rect x="55" y="36" width="190" height="10" rx="2" fill="#6366f1" opacity="0.6"/><polygon points="150,10 55,36 245,36" fill="#3730a3" opacity="0.7"/><rect x="120" y="90" width="60" height="28" rx="2" fill="#1e1b4b" stroke="#6366f1" stroke-width="1"/><rect x="120" y="93" width="60" height="8" rx="1" fill="#3730a3" opacity="0.7"/><text x="150" y="128" font-family="serif" font-size="9" fill="#818cf8" text-anchor="middle" opacity="0.7">Collection permanente</text></svg>
+      </div>
+      <div class="proj-body">
+        <div class="proj-top"><div class="proj-name">Site Musée</div><div class="proj-arrow">↗</div></div>
+        <p class="proj-desc">Site web pour un musée — présentation des collections, billetterie en ligne et gestion des contenus, avec base de données MySQL pour le backend.</p>
+        <div class="proj-stack"><span class="proj-stag">HTML</span><span class="proj-stag">CSS</span><span class="proj-stag">PHP</span><span class="proj-stag">MySQL</span></div>
+        <div class="proj-footer"><span class="proj-lang"><span class="lang-dot" style="background:#e34c26"></span> HTML</span></div>
+      </div>
+    </a>
+
+    <a href="https://github.com/alicequentrec/Qwirkle" target="_blank" class="proj-card" data-cat="jeu">
+      <div class="proj-banner" style="background:#0c0c1e;">
+        <svg width="100%" height="150" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="150" fill="#0c0c1e"/><rect x="42" y="30" width="38" height="38" rx="5" fill="#dc2626" opacity="0.9"/><circle cx="61" cy="49" r="8" fill="#fca5a5" opacity="0.8"/><rect x="88" y="30" width="38" height="38" rx="5" fill="#2563a8" opacity="0.9"/><rect x="98" y="40" width="18" height="18" rx="2" fill="#93c5fd" opacity="0.8"/><rect x="134" y="30" width="38" height="38" rx="5" fill="#16a34a" opacity="0.9"/><polygon points="153,37 160,54 146,54" fill="#86efac" opacity="0.85"/><rect x="180" y="30" width="38" height="38" rx="5" fill="#d97706" opacity="0.9"/><circle cx="199" cy="49" r="9" fill="none" stroke="#fcd34d" stroke-width="3" opacity="0.85"/><rect x="226" y="30" width="38" height="38" rx="5" fill="#7c3aed" opacity="0.9"/><rect x="234" y="38" width="22" height="22" rx="11" fill="#c4b5fd" opacity="0.8"/><rect x="42" y="78" width="38" height="38" rx="5" fill="#0891b2" opacity="0.9"/><polygon points="61,85 68,102 54,102" fill="#7dd3fc" opacity="0.85"/><rect x="88" y="78" width="38" height="38" rx="5" fill="#dc2626" opacity="0.9"/><rect x="98" y="88" width="18" height="18" rx="2" fill="#fca5a5" opacity="0.8"/><rect x="134" y="78" width="38" height="38" rx="5" fill="#d97706" opacity="0.9"/><circle cx="153" cy="97" r="8" fill="#fcd34d" opacity="0.8"/><rect x="180" y="78" width="38" height="38" rx="5" fill="#16a34a" opacity="0.9"/><circle cx="199" cy="97" r="9" fill="none" stroke="#86efac" stroke-width="3" opacity="0.85"/><rect x="226" y="78" width="38" height="38" rx="5" fill="#2563a8" opacity="0.9"/><polygon points="245,85 252,102 238,102" fill="#93c5fd" opacity="0.85"/><text x="150" y="140" font-family="monospace" font-size="8" fill="#6366f1" text-anchor="middle" opacity="0.7">Java · POO · Logique de jeu</text></svg>
+      </div>
+      <div class="proj-body">
+        <div class="proj-top"><div class="proj-name">Qwirkle</div><div class="proj-arrow">↗</div></div>
+        <p class="proj-desc">Implémentation du jeu de société Qwirkle — logique de jeu, gestion des règles, plateau interactif et interface joueur.</p>
+        <div class="proj-stack"><span class="proj-stag">Java</span><span class="proj-stag">Logique de jeu</span><span class="proj-stag">POO</span></div>
+        <div class="proj-footer"><span class="proj-lang"><span class="lang-dot" style="background:#b07219"></span> Java</span></div>
+      </div>
+    </a>
+
+  </div>
+
+  <div style="margin-top:2.5rem;text-align:center;">
+    <a href="https://github.com/alicequentrec" target="_blank" class="btn-ghost">Voir tous mes repos sur GitHub ↗</a>
+  </div>
+</div>
+
+<!-- CV -->
+<div class="section-wrap reveal" id="cv">
+  <div class="section-header">
+    <div class="section-num">07 — CV</div>
+    <h2 class="s-title">Mon<br><em>curriculum vitae</em></h2>
+  </div>
+  <div class="cv-block">
+    <div class="cv-left">
+      <h3>Alice Quentrec — CV 2025</h3>
+      <p>Data Analyst IT · ESILV · Majeure Data & IA · Paris</p>
+    </div>
+    <a href="ALICE_QUENTREC_CV_Esilv.pdf" download class="btn-dark">Télécharger PDF ↓</a>
+  </div>
+</div>
+
+<!-- EXTRAS -->
+
+<!-- CONTACT CTA -->
+<div class="contact-cta reveal">
+  <h2>Travaillons<br><em>ensemble</em></h2>
+  <p>Ouverte aux opportunités en Data, IA et développement décisionnel. N'hésitez pas à me contacter.</p>
+  <div class="contact-links">
+    <a href="mailto:alice.quentrec@free.fr" class="contact-pill">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      alice.quentrec@free.fr
+    </a>
+    <a href="https://linkedin.com/in/alice-quentrec" target="_blank" class="contact-pill">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      LinkedIn
+    </a>
+    <a href="https://github.com/alicequentrec" target="_blank" class="contact-pill">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+      GitHub
+    </a>
+  </div>
+</div>
+
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="backToTop" aria-label="Retour en haut">↑</button>
+
+<footer>
+  <span>© 2025 Alice Quentrec</span>
+  <span>Data & IA · ESILV · Paris · <a href="mailto:alice.quentrec@free.fr">alice.quentrec@free.fr</a></span>
+</footer>
+
+<script>
+// Preloader
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('preloader').classList.add('hidden'), 800);
+});
+
+// Progress bar
+window.addEventListener('scroll', () => {
+  const total = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = Math.min((window.scrollY / total) * 100, 100);
+  document.getElementById('progress-bar').style.width = pct + '%';
+});
+
+// Nav shrink on scroll
+const nav = document.querySelector('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+}, { passive: true });
+
+// Active nav link highlighting
+const sections = document.querySelectorAll('[id]');
+const navLinks = document.querySelectorAll('nav ul a');
+const observerNav = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { threshold: 0.3, rootMargin: '-80px 0px -50% 0px' });
+sections.forEach(s => { if (s.id) observerNav.observe(s); });
+
+// Cursor glow (desktop only)
+const glow = document.getElementById('cursorGlow');
+if (window.matchMedia('(min-width: 861px)').matches) {
+  document.addEventListener('mousemove', e => {
+    glow.style.left = e.clientX + 'px';
+    glow.style.top = e.clientY + 'px';
+  }, { passive: true });
+}
+
+// Stats counter animation
+const counters = document.querySelectorAll('.stat-number');
+const counterObs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const target = parseInt(el.dataset.target);
+      const suffix = el.innerHTML.includes('+') ? '+' : '';
+      let current = 0;
+      const increment = target / 40;
+      const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+          current = target;
+          clearInterval(timer);
+        }
+        el.textContent = Math.floor(current) + suffix;
+      }, 30);
+      counterObs.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+counters.forEach(c => counterObs.observe(c));
+
+// Dark mode
+const darkToggle = document.getElementById('darkToggle');
+const savedTheme = localStorage.getItem('theme');
+if (savedTheme === 'dark') { document.body.classList.add('dark'); darkToggle.textContent = '☀'; }
+darkToggle.addEventListener('click', () => {
+  document.body.classList.toggle('dark');
+  const isDark = document.body.classList.contains('dark');
+  darkToggle.textContent = isDark ? '☀' : '☽';
+  localStorage.setItem('theme', isDark ? 'dark' : 'light');
+});
+
+// Back to top
+const backBtn = document.getElementById('backToTop');
+window.addEventListener('scroll', () => {
+  backBtn.classList.toggle('visible', window.scrollY > 600);
+}, { passive: true });
+backBtn.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// Mobile nav
+function openMobileNav() {
+  document.getElementById('mobileNav').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeMobileNav() {
+  document.getElementById('mobileNav').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('mobileNav').addEventListener('click', function(e) {
+  if (e.target === this) closeMobileNav();
+});
+
+// Project filters with counter
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    let count = 0;
+    document.querySelectorAll('.proj-card').forEach(card => {
+      const cats = card.dataset.cat || '';
+      const hidden = f !== 'all' && !cats.includes(f);
+      card.classList.toggle('hidden', hidden);
+      if (!hidden) {
+        count++;
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(15px)';
+        requestAnimationFrame(() => {
+          card.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+          card.style.opacity = '1';
+          card.style.transform = 'none';
+        });
+      }
+    });
+    document.getElementById('projCount').textContent = count;
+  });
+});
+
+// Scroll reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('shown'); });
+}, { threshold: 0.07 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// Smooth anchor scroll (offset for fixed nav)
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      const top = target.offsetTop - 70;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  });
+});
+</script>
+</body>
+</html>
